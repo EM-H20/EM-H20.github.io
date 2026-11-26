@@ -38,7 +38,7 @@ export function FlipAvatar() {
           alt="홍의민 그림 아바타"
           width={360}
           height={518}
-          className="invert-in-dark absolute inset-0 h-full w-full object-contain backface-hidden"
+          className="outline-in-dark absolute inset-0 h-full w-full object-contain backface-hidden"
         />
         <Image
           src="/images/profile-cutout.png"

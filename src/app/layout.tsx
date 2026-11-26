@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Gaegu } from "next/font/google";
 import localFont from "next/font/local";
 import "pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css";
 import { baseOpenGraph, site } from "@/lib/site";
@@ -12,6 +13,10 @@ const display = localFont({
   variable: "--font-gmarket",
   display: "swap",
 });
+
+// Hand-written face for section titles and the intro (SIL OFL 1.1). Google serves Korean in unicode-range
+// slices, so a visitor downloads only the slices the page uses.
+const hand = Gaegu({ weight: "700", subsets: ["latin"], variable: "--font-gaegu", display: "swap" });
 
 // Applies a stored theme choice before first paint (no flash). Without one, the page stays light.
 // Key must match STORAGE_KEY in components/ui/ThemeToggle.tsx.
@@ -31,7 +36,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="ko"
-      className={`${display.variable} h-full antialiased`}
+      className={`${display.variable} ${hand.variable} h-full antialiased`}
       suppressHydrationWarning
     >
       <body className="flex min-h-full flex-col bg-canvas font-sans break-keep text-fg">

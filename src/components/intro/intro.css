@@ -1,0 +1,169 @@
+/* The home page's entrance (Intro.tsx). Sizes the scroll script also needs — the track's height and the hero's
+   offset behind the stage — are set in mount.ts; the values here hold until it has measured. */
+.intro {
+  --intro-nav: 4rem; /* the sticky Nav (h-16) stays above the stage */
+  --intro-lvh: 100vh;
+  /* The stage must cover the screen even after a phone's address bar hides… */
+  --intro-stage: calc(var(--intro-lvh) - var(--intro-nav));
+  /* …but its contents are laid out in the small viewport, so nothing sits under the bar. */
+  --intro-view: calc(100svh - var(--intro-nav));
+  --intro-hand: var(--font-gaegu), "Pretendard Variable", sans-serif;
+}
+@supports (height: 100lvh) {
+  .intro {
+    --intro-lvh: 100lvh;
+  }
+}
+.intro-track {
+  position: relative;
+  z-index: 2;
+  height: calc(var(--intro-view) * 5.6 + var(--intro-stage));
+}
+.intro-stage {
+  position: sticky;
+  top: var(--intro-nav);
+  height: var(--intro-stage);
+  overflow: hidden;
+  background: var(--canvas);
+  color: var(--fg);
+}
+.intro-view {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: var(--intro-view);
+}
+.intro-cloud {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: pan-y; /* vertical swipes over the picture still scroll */
+  will-change: opacity;
+}
+/* One word under each picture. */
+.intro-cap {
+  position: absolute;
+  z-index: 2;
+  inset: auto 0 96px 0;
+  padding: 0 20px;
+  text-align: center;
+  font-family: var(--intro-hand);
+  font-weight: 700;
+  font-size: clamp(27px, 3.4vw, 44px);
+  line-height: 1.25;
+  opacity: 0;
+  pointer-events: none;
+}
+/* The wordless cue to scroll: dots falling into a chevron. */
+.intro-cue {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  bottom: 26px;
+  width: 44px;
+  height: 46px;
+  margin-left: -22px;
+  pointer-events: none;
+  transition: opacity 0.3s;
+}
+.intro-cue i {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--fg);
+  opacity: 0;
+  animation: intro-cue-fall 1.7s cubic-bezier(0.3, 0, 0.3, 1) infinite;
+}
+.intro-cue i:nth-child(5n + 1) { left: 2px; top: 0; }
+.intro-cue i:nth-child(5n + 2) { left: 11px; top: 8px; }
+.intro-cue i:nth-child(5n + 3) { left: 20px; top: 16px; }
+.intro-cue i:nth-child(5n + 4) { left: 29px; top: 8px; }
+.intro-cue i:nth-child(5n + 5) { left: 38px; top: 0; }
+.intro-cue i:nth-child(n + 6) {
+  margin-top: 16px;
+  animation-delay: 0.28s;
+}
+@keyframes intro-cue-fall {
+  0% { opacity: 0; transform: translateY(-12px); }
+  35% { opacity: 1; transform: none; }
+  70% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(12px); }
+}
+/* What the character says before the page opens. */
+.intro-bubble {
+  position: absolute;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 18px 9px;
+  border: 3px solid var(--fg);
+  border-radius: 28px 26px 30px 26px / 26px 30px 26px 28px;
+  background: var(--canvas);
+  font-family: var(--intro-hand);
+  font-weight: 700;
+  font-size: 27px;
+  line-height: 1.1;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transform-origin: 12% 100%;
+}
+.intro-bubble::after {
+  content: "";
+  position: absolute;
+  left: 24px;
+  bottom: -11px;
+  width: 16px;
+  height: 16px;
+  background: var(--canvas);
+  border-right: 3px solid var(--fg);
+  border-bottom: 3px solid var(--fg);
+  transform: rotate(52deg) skew(14deg);
+}
+.intro-bubble svg {
+  width: 20px;
+  height: 20px;
+  animation: intro-bubble-bob 1.1s ease-in-out infinite;
+}
+@keyframes intro-bubble-bob {
+  0%, 100% { transform: translateY(-2px); }
+  50% { transform: translateY(4px); }
+}
+/* Dots that gather into the hero, and the firework. */
+.intro-dust {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+/* The hero stays put behind the stage while the dots travel to it. */
+.intro-first {
+  margin-top: calc(var(--intro-view) * -2.2 - var(--intro-stage));
+}
+.intro-hello {
+  position: sticky;
+  top: var(--intro-nav);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: var(--intro-view);
+}
+
+/* Reduced motion: no stage to scroll through; the page starts at the hero as it did before. */
+@media (prefers-reduced-motion: reduce) {
+  .intro-track,
+  .intro-dust {
+    display: none;
+  }
+  .intro-first {
+    margin-top: 0;
+  }
+  .intro-hello {
+    position: static;
+    min-height: 0;
+  }
+}

@@ -87,6 +87,13 @@ export const hero = {
   contactLine: "채용·협업 제안은 메일로 연락해 주세요.",
 };
 
+// The home page's scroll intro: one word under each picture (character, phone, browser, robot, character again),
+// and what the character says before the page opens.
+export const intro = {
+  labels: ["어서오고~", "앱", "웹", "AX-Native", ""],
+  bubble: "보러 갈까요?",
+};
+
 export const education = {
   school: "세종대학교 컴퓨터공학과",
   extras: ["AI Advanced Microdegree"],
@@ -103,7 +110,9 @@ export const featured = {
   period: "2025.10 – 2026",
   platform: "Flutter · Android & iOS",
   role: "Flutter 앱 설계·구현 · GitHub Actions/Fastlane 배포 자동화 · UX 개선",
-  features: ["실시간 위치 공유", "QR 체포·초대", "팀별 채팅", "자동 게임 판정", "2~50명 플레이"],
+  // 좀비 모드 is announced, not released (developer, 2026-11-27); the other two are GameMode values in the app.
+  modes: ["경찰과 도둑", "술래잡기", "좀비 모드(곧 추가)"],
+  features: ["실시간 위치 공유", "QR 체포·초대", "팀별 채팅", "무전기", "구역 축소", "자동 게임 판정", "2~50명 플레이"],
   stack: ["Flutter", "Riverpod", "Dio/Retrofit", "Google Maps", "WebSocket(STOMP)", "Firebase", "AdMob", "Kotlin·Swift(MethodChannel)"],
   badges: [
     "세종 창업 아이디어 리그 대상",

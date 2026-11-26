@@ -6,7 +6,7 @@ import { ax } from "@/content/profile";
 export function AxNative() {
   const { tool } = ax;
   return (
-    <Section id="ax" chip="AX-NATIVE">
+    <Section id="ax" chip="AX-NATIVE" pictures={["agent"]}>
       <p className="text-body text-fg-muted">{ax.intro}</p>
 
       <article className="mt-6 flex gap-4">

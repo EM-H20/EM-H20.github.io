@@ -30,8 +30,12 @@
   color-scheme: dark;
 }
 
-/* Black line art (profile illustration): light strokes in dark mode. */
-:root[data-theme="dark"] .invert-in-dark {
+/* Coloured character with a dark outline: a thin light edge keeps its shape readable in dark mode. */
+:root[data-theme="dark"] .outline-in-dark {
+  filter: drop-shadow(0 0 1px rgb(255 255 255 / 0.8)) drop-shadow(0 0 1px rgb(255 255 255 / 0.5));
+}
+/* Section marks (PictureMark) are drawn in black. */
+:root[data-theme="dark"] .picture-mark {
   filter: invert(1);
 }
 /* Theme toggle shows the mode it switches to: moon in light, sun in dark. */
@@ -79,6 +83,7 @@
   --font-sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
   /* Subset display font; glyphs outside it fall back to Pretendard. */
   --font-display: var(--font-gmarket), "Pretendard Variable", Pretendard, sans-serif;
+  --font-hand: var(--font-gaegu), "Pretendard Variable", Pretendard, sans-serif;
 
   --shadow-hairline: inset 0 0 0 1px var(--hairline);
 }

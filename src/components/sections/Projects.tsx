@@ -72,6 +72,7 @@ function FeaturedProject() {
         <Detail label="수상">
           <Highlight>{firstAward}</Highlight> 외 {otherAwards.length}건
         </Detail>
+        <Detail label="모드">{featured.modes.join(" · ")}</Detail>
         <Detail label="기능">{featured.features.join(" · ")}</Detail>
       </dl>
       {screens.length > 0 && (
@@ -137,7 +138,7 @@ function MinorRow({ project }: { project: Project }) {
 
 export function Projects() {
   return (
-    <Section id="projects" chip="PROJECTS">
+    <Section id="projects" chip="PROJECTS" pictures={["phone", "browser"]}>
       <h3 className={GROUP_HEADING}>메인 프로젝트</h3>
       <FeaturedProject />
       <div className="border-t border-hairline pt-4">

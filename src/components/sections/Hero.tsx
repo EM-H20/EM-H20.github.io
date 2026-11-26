@@ -12,7 +12,8 @@ export function Hero() {
     <Container className="pt-8 pb-7 md:pt-12">
       <h1 className="sr-only">{`안녕하세요! ${hero.words[0]}를 좋아하는 개발자 ${hero.name}입니다.`}</h1>
       <div className="flex flex-col-reverse gap-6 sm:flex-row sm:items-center sm:justify-between">
-        <p aria-hidden="true" className="font-display text-greet font-light text-fg">
+        {/* data-intro-block: a part the home page's intro builds from dots (components/intro/mount.ts) */}
+        <p aria-hidden="true" data-intro-block className="font-display text-greet font-light text-fg">
           <span className="block whitespace-nowrap">안녕하세요!</span>
           <span className="block whitespace-nowrap">
             <RotatingWord words={hero.words} />를 좋아하는
@@ -34,11 +35,11 @@ export function Hero() {
           width={360}
           height={518}
           loading="eager"
-          className="invert-in-dark w-20 shrink-0 sm:w-40"
+          className="outline-in-dark w-20 shrink-0 sm:w-40"
         />
       </div>
       <InfoLines lines={heroInfo()} className="mt-7" />
-      <div className="mt-6">
+      <div data-intro-block className="mt-6">
         <ContactButtons />
       </div>
     </Container>
