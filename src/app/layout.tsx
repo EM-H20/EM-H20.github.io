@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Gaegu } from "next/font/google";
 import localFont from "next/font/local";
 import "pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css";
+import { hero } from "@/content/profile";
 import { baseOpenGraph, site } from "@/lib/site";
 import "./globals.css";
 
@@ -24,8 +25,11 @@ const THEME_SCRIPT = `try{var t=localStorage.getItem("theme");if(t==="light"||t=
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: { default: site.name, template: `%s | ${site.shortName}` },
+  // Sub-pages carry the Korean name too, so a search for it can land on any of them.
+  title: { default: site.title, template: `%s | ${hero.name} (${site.shortName})` },
   description: site.description,
+  authors: [{ name: hero.name, url: site.url }],
+  creator: hero.name,
   openGraph: {
     ...baseOpenGraph,
     type: "website",

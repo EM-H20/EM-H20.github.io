@@ -2,11 +2,15 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Container } from "@/components/ui/Container";
 import { Chip } from "@/components/ui/Chip";
+import { hero } from "@/content/profile";
 import { getPosts } from "@/lib/posts";
+import { baseOpenGraph, site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Blog",
+  description: `${hero.name}(${site.shortName})의 블로그 글 목록입니다.`,
   alternates: { canonical: "/blog" },
+  openGraph: { ...baseOpenGraph, type: "website", url: "/blog" },
 };
 
 export default async function BlogPage() {

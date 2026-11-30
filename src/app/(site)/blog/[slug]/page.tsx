@@ -19,7 +19,7 @@ export async function generateMetadata({
     title: meta.title,
     description: meta.description,
     alternates: { canonical: `/blog/${slug}` },
-    openGraph: { ...baseOpenGraph, type: "article", publishedTime: meta.date },
+    openGraph: { ...baseOpenGraph, type: "article", url: `/blog/${slug}`, publishedTime: meta.date },
   };
 }
 

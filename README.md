@@ -1,6 +1,6 @@
 <div align="center">
 
-<a href="https://em-h20.github.io"><img src="public/images/og.png" alt="시행착오를 좋아하는 개발자 홍의민입니다." width="720" /></a>
+<a href="https://em-h20.github.io"><img src="public/images/og.png" alt="홍의민(Elipair) — Flutter Developer 포트폴리오" width="720" /></a>
 
 # Elipair — 홍의민 포트폴리오
 
@@ -66,9 +66,9 @@ pnpm dev             # http://localhost:3000  (/design: 컴포넌트 갤러리)
 | 프로젝트 상세 본문 | `src/content/projects/<slug>.mdx` |
 | 프로젝트 스크린샷 | `public/images/projects/<slug>/gallery/N.jpg` (기본 휴대폰 비율, 웹 프로젝트는 `"wide"` 16:10) |
 | 블로그 글 | `src/content/blog/<slug>.mdx` |
-| 링크 미리보기 이미지 | `public/images/og.png` (1200×630) |
+| 링크 미리보기 이미지 | `public/images/og.png` (1200×630) — `pnpm og`로 `profile.ts` 내용에서 다시 그립니다 |
 
-- **히어로의 바뀌는 단어**는 `profile.ts`의 `hero.words`입니다. 첫 단어가 PDF와 og 이미지에 나가는 기본값이고, '를'이 맞는 단어(받침 없음)만 넣어야 테스트가 통과합니다. 영문 단어는 소리 내어 읽어본 뒤 `profile.test.ts`의 `REVIEWED_LATIN`에 추가하세요.
+- **히어로의 바뀌는 단어**는 `profile.ts`의 `hero.words`입니다. 첫 단어가 PDF에 나가는 기본값이고, '를'이 맞는 단어(받침 없음)만 넣어야 테스트가 통과합니다. 영문 단어는 소리 내어 읽어본 뒤 `profile.test.ts`의 `REVIEWED_LATIN`에 추가하세요.
 - **프로젝트를 추가**하면 같은 이름의 MDX가 있어야 테스트가 통과합니다. 상세 본문은 PDF에도 그대로 들어갑니다.
 - **이미지**는 정해진 경로에 파일을 넣기만 하면 표시됩니다. 파일이 없으면 배포 사이트에서는 자리가 숨겨지고, `pnpm dev`와 `/design`에서는 설명이 적힌 자리 표시가 보입니다.
 

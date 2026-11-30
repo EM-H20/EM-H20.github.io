@@ -386,9 +386,9 @@ export const profilePhoto: ImageSpec = {
 
 export const ogImage: ImageSpec = {
   src: "/images/og.png",
-  alt: "홍의민 포트폴리오",
+  alt: "홍의민(Elipair) — Flutter Developer 포트폴리오",
   aspect: "og",
-  brief: "링크 공유 미리보기 (1200×630) — 이름 + 한 줄 소개, 흑백 스타일",
+  brief: "링크 공유 미리보기 (1200×630) — 이름·역할과 캐릭터. `pnpm og`(scripts/build-og.mjs)로 다시 그린다",
 };
 
 export const ax = {
