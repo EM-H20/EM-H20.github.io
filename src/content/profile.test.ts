@@ -6,7 +6,7 @@ import { phosphor } from "../components/ui/phosphor.ts";
 
 test("hero stats are derived from awards and shipped apps", () => {
   assert.deepEqual(heroStats(), [
-    "수상·선정 10건",
+    "수상·선정 11건",
     "스토어 출시 앱 3개",
     "Google I/O Extended 1st Place",
   ]);
@@ -56,7 +56,7 @@ test("hero info lines are derived from profile data", () => {
     { label: "Email", value: "elipair0106@gmail.com" },
     { label: "Education", value: "세종대학교 컴퓨터공학과 · AI Advanced Microdegree" },
     { label: "Certification", value: "SQLD (2026.03 취득)" },
-    { label: "Awards", value: "Google I/O Extended 1st Place 외 수상·선정 9건" },
+    { label: "Awards", value: "Google I/O Extended 1st Place 외 수상·선정 10건" },
     { label: "Shipped", value: "경찰과도둑 · Block Drag · RuleBook" },
   ]);
 });
