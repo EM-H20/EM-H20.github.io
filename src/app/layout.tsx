@@ -28,6 +28,7 @@ export const metadata: Metadata = {
   // Sub-pages carry the Korean name too, so a search for it can land on any of them.
   title: { default: site.title, template: `%s | ${hero.name} (${site.shortName})` },
   description: site.description,
+  keywords: site.keywords,
   authors: [{ name: hero.name, url: site.url }],
   creator: hero.name,
   openGraph: {
