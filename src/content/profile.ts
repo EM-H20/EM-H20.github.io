@@ -512,6 +512,22 @@ export const howIWork = {
       slug: "cops-and-robbers",
     },
     {
+      id: "work-font",
+      skill: "원인 추적",
+      question: "코드엔 문제가 없는데요?",
+      answer: "코드가 멀쩡하면, 로그를 봅니다.",
+      fact: "코드엔 문제가 없는데 잠금 화면 카드가 8초 만에 사라짐. 시스템 로그에서 찾은 원인은 2.6MB 폰트, 서체를 바꿔 크기 초과 거절 12건을 0건으로",
+      slug: "cops-and-robbers",
+    },
+    {
+      id: "work-deny",
+      skill: "사용자 존중",
+      question: "권한을 거부하면 설정으로 보내면 되죠?",
+      answer: "No는 No로.",
+      fact: "거부 직후 설정 앱을 여는 동작으로 심사에서 거부됨. 자동 호출만 빼고, 사용자가 직접 누를 때만 열리게 함",
+      slug: "cops-and-robbers",
+    },
+    {
       id: "work-delete",
       skill: "팀워크",
       question: "아직 안 되는 기능은요?",
