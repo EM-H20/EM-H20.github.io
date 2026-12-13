@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { test } from "node:test";
-import { allImages, ax, featured, hero, heroInfo, heroStats, howIWork, projectPages, projects, shippedNames } from "./profile.ts";
+import { allImages, awards, ax, featured, hero, heroInfo, heroStats, howIWork, projectPages, projects, shippedNames } from "./profile.ts";
 import { phosphor } from "../components/ui/phosphor.ts";
 
 test("hero stats are derived from awards and shipped apps", () => {
@@ -10,6 +10,17 @@ test("hero stats are derived from awards and shipped apps", () => {
     "스토어 출시 앱 3개",
     "Google I/O Extended 1st Place",
   ]);
+});
+
+test("awards split into outside-school (교외) and on-campus (교내) groups", () => {
+  const outside = awards.filter((a) => a.scope === "교외").map((a) => a.contest.split(" (")[0]);
+  assert.deepEqual(outside, [
+    "Google I/O Extended: Hack the Beat · GDG Campus Korea",
+    "서울관광 프롬프톤",
+    "제2회 신격호 롯데 청년기업가대상",
+    "연합동아리 Seeds 팀 프로젝트",
+  ]);
+  assert.equal(awards.filter((a) => a.scope === "교내").length, 10);
 });
 
 test("shipped names list the featured app first, then shipped projects", () => {
