@@ -12,7 +12,7 @@ export function Awards() {
             <span className="font-display font-bold text-fg">{a.highlight ? <Highlight>{a.award}</Highlight> : a.award}</span>
             <span className="text-meta text-fg-subtle sm:order-3">{a.year}</span>
             <span className="col-span-2 text-[15px] text-fg-muted sm:order-2 sm:col-span-1">
-              {a.contest} <span className="text-fg-subtle">· {a.project}</span>
+              {a.contest} {a.project && <span className="text-fg-subtle">· {a.project}</span>}
             </span>
           </li>
         ))}

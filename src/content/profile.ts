@@ -29,7 +29,8 @@ export type Project = {
 export type Award = {
   award: string;
   contest: string;
-  project: string;
+  /** Left out when the project can't be named publicly. */
+  project?: string;
   year: number;
   highlight: boolean;
 };
@@ -360,10 +361,12 @@ export const awards: Award[] = [
   { award: "1st Place", contest: "Google I/O Extended: Hack the Beat · GDG Campus Korea", project: "Party Passport", year: 2026, highlight: true },
   { award: "대상", contest: "세종대학교 SW중심대학 · 세종 창업 아이디어 리그", project: "경찰과도둑", year: 2026, highlight: true },
   { award: "대상", contest: "2026 세종대학교 컴퓨터공학과 학술제", project: "passQL", year: 2026, highlight: true },
+  { award: "대상", contest: "창의설계경진대회", project: "Big-Brother", year: 2026, highlight: true },
   { award: "우수상", contest: "세종대학교 창업아이템 경진대회 (22팀 중 6팀 수상)", project: "경찰과도둑", year: 2026, highlight: false },
   { award: "우수 창업 아이템상", contest: "세종대학교 하반기 입주공모전", project: "경찰과도둑", year: 2026, highlight: false },
   { award: "특별상", contest: "세종대학교 중앙학술동아리 아롬 데모데이", project: "경찰과도둑", year: 2026, highlight: false },
   { award: "선정", contest: "세종대학교 창업 동아리 SSUP", project: "경찰과도둑", year: 2026, highlight: false },
+  { award: "장려상", contest: "서울관광 프롬프톤 (450팀 중 본선 20팀, 5위)", project: "Re:Seoul", year: 2026, highlight: false },
   { award: "대상", contest: "세종대학교 창업캠프", project: "트립게더", year: 2025, highlight: true },
   { award: "본선 진출", contest: "제2회 신격호 롯데 청년기업가대상", project: "트립게더", year: 2025, highlight: false },
   { award: "우수상", contest: "연합동아리 Seeds 팀 프로젝트", project: "Stocker", year: 2025, highlight: false },
@@ -646,7 +649,7 @@ export function projectPages(): ProjectPage[] {
       period: "2026.09 – 2026",
       meta: "React · Spring Boot",
       summary: "여러 CCTV의 위험 상황을 찾고 VLM이 자연어로 설명하는 관제 시스템 — 4명 캡스톤 프로젝트",
-      badges: [],
+      badges: ["창의설계경진대회 대상"],
       shipped: false,
       stack: ["React", "TypeScript", "Vite", "TanStack Query", "zustand", "Spring Boot"],
       links: [{ label: "GitHub", href: "https://github.com/SJU-Big-Brother" }],
