@@ -369,7 +369,7 @@ export const awards: Award[] = [
   { scope: "교내", award: "우수 창업 아이템상", contest: "세종대학교 하반기 입주공모전", project: "경찰과도둑", year: 2026, highlight: false },
   { scope: "교내", award: "특별상", contest: "세종대학교 중앙학술동아리 아롬 데모데이", project: "경찰과도둑", year: 2026, highlight: false },
   { scope: "교내", award: "선정", contest: "세종대학교 창업 동아리 SSUP", project: "경찰과도둑", year: 2026, highlight: false },
-  { scope: "교외", award: "장려상", contest: "서울관광 프롬프톤 (450팀 중 본선 20팀, 5위)", project: "Re:Seoul", year: 2026, highlight: false },
+  { scope: "교외", award: "장려상", contest: "서울관광 프롬프톤 (461팀 중 본선 20팀, 6팀 수상)", project: "Re:Seoul", year: 2026, highlight: false },
   { scope: "교내", award: "대상", contest: "세종대학교 창업캠프", project: "트립게더", year: 2025, highlight: true },
   { scope: "교외", award: "본선 진출", contest: "제2회 신격호 롯데 청년기업가대상", project: "트립게더", year: 2025, highlight: false },
   { scope: "교외", award: "우수상", contest: "연합동아리 Seeds 팀 프로젝트", project: "Stocker", year: 2025, highlight: false },
@@ -659,7 +659,31 @@ export function projectPages(): ProjectPage[] {
       gallery: [],
       photos: [],
     },
+    // Acquired by the organizer: no code or implementation is shown, only what the press has published.
+    {
+      slug: "re-seoul",
+      name: "Re:Seoul",
+      symbol: "airplane-tilt",
+      period: "2026.12",
+      meta: "서울관광 MCP 활용",
+      summary: "서울관광 MCP에서 빠진 다국어 정보를 찾아, 현장 응답자의 근거 노트로 채워 다시 제공하는 플랫폼",
+      badges: ["서울관광 프롬프톤 장려상"],
+      shipped: false,
+      stack: [],
+      links: [
+        { label: "숙박매거진 기사", href: "https://www.sukbakmagazine.com/news/articleView.html?idxno=70308" },
+        { label: "천지일보 기사", href: "https://www.newscj.com/news/articleView.html?idxno=3457237" },
+        { label: "글로벌뉴스통신 기사", href: "https://www.globalnewsagency.kr/news/articleView.html?idxno=510927" },
+      ],
+      gallery: [],
+      photos: [],
+    },
   ];
+}
+
+/** Detail page of the project an award was won with, matched by project name. */
+export function awardSlug(award: Award): string | undefined {
+  return projectPages().find((p) => p.name === award.project)?.slug;
 }
 
 export function shippedNames(): string[] {

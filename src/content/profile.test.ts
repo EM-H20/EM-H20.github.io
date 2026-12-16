@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { test } from "node:test";
-import { allImages, awards, ax, featured, hero, heroInfo, heroStats, howIWork, projectPages, projects, shippedNames } from "./profile.ts";
+import { allImages, awards, awardSlug, ax, featured, hero, heroInfo, heroStats, howIWork, projectPages, projects, shippedNames } from "./profile.ts";
 import { phosphor } from "../components/ui/phosphor.ts";
 
 test("hero stats are derived from awards and shipped apps", () => {
@@ -109,8 +109,35 @@ test("RuleBook is described as the attendance/penalty app its code implements", 
 
 test("every project, featured included, has a detail page with a unique slug", () => {
   const slugs = projectPages().map((p) => p.slug);
-  assert.deepEqual(slugs, [featured.slug, ...projects.map((p) => p.slug), ax.tool.slug, "festa", "big-brother"]);
+  assert.deepEqual(slugs, [featured.slug, ...projects.map((p) => p.slug), ax.tool.slug, "festa", "big-brother", "re-seoul"]);
   assert.equal(new Set(slugs).size, slugs.length);
+});
+
+test("every award row opens the detail page of its project", () => {
+  assert.deepEqual(awards.map(awardSlug), [
+    "party-passport",
+    "cops-and-robbers",
+    "passql",
+    "big-brother",
+    "big-brother",
+    "cops-and-robbers",
+    "cops-and-robbers",
+    "cops-and-robbers",
+    "cops-and-robbers",
+    "re-seoul",
+    "tripgether",
+    "tripgether",
+    "stocker",
+    "wanik-sejong",
+  ]);
+  assert.equal(awardSlug({ ...awards[0], project: "없는 프로젝트" }), undefined);
+});
+
+test("Re:Seoul page links the press articles and shows no stack", () => {
+  const page = projectPages().find((p) => p.slug === "re-seoul");
+  assert.equal(page?.stack.length, 0);
+  assert.equal(page?.links.length, 3);
+  for (const { href } of page?.links ?? []) assert.match(href, /^https:\/\/www\.[a-z.]+\/news\/articleView\.html\?idxno=\d+$/);
 });
 
 test("every detail page has a written body", () => {

@@ -1,10 +1,13 @@
+import Link from "next/link";
 import { Section } from "@/components/ui/Container";
 import { Highlight } from "@/components/ui/Highlight";
-import { awards, type Award } from "@/content/profile";
+import { awards, awardSlug, type Award } from "@/content/profile";
 
 const SCOPES: Award["scope"][] = ["교외", "교내"];
 
 // Award name leads each row (F-pattern). Mobile: award | year, then contest · project.
+// The project name is the row's one link; its ::after stretches over the whole row, so a click
+// anywhere on the row opens that project's detail page (and hovering the row draws the underline).
 export function Awards() {
   return (
     <Section id="awards" chip="AWARDS">
@@ -14,15 +17,30 @@ export function Awards() {
           <ol className="divide-y divide-hairline">
             {awards
               .filter((a) => a.scope === scope)
-              .map((a) => (
-                <li key={`${a.year}-${a.contest}`} className="grid py-2.5 first:pt-0 last:pb-0 grid-cols-[1fr_auto] gap-x-4 gap-y-0.5 sm:grid-cols-[150px_1fr_auto] sm:items-baseline">
-                  <span className="font-display font-bold text-fg">{a.highlight ? <Highlight>{a.award}</Highlight> : a.award}</span>
-                  <span className="text-meta text-fg-subtle sm:order-3">{a.year}</span>
-                  <span className="col-span-2 text-[15px] text-fg-muted sm:order-2 sm:col-span-1">
-                    {a.contest} {a.project && <span className="text-fg-subtle">· {a.project}</span>}
-                  </span>
-                </li>
-              ))}
+              .map((a) => {
+                const slug = awardSlug(a);
+                return (
+                  <li key={`${a.year}-${a.contest}`} className="group relative grid py-2.5 first:pt-0 last:pb-0 grid-cols-[1fr_auto] gap-x-4 gap-y-0.5 sm:grid-cols-[150px_1fr_auto] sm:items-baseline">
+                    <span className="font-display font-bold text-fg">{a.highlight ? <Highlight>{a.award}</Highlight> : a.award}</span>
+                    <span className="text-meta text-fg-subtle sm:order-3">{a.year}</span>
+                    <span className="col-span-2 text-[15px] text-fg-muted sm:order-2 sm:col-span-1">
+                      {a.contest}{" "}
+                      {a.project && (
+                        <span className="text-fg-subtle">
+                          ·{" "}
+                          {slug ? (
+                            <Link href={`/projects/${slug}`} className="link-draw after:absolute after:inset-0">
+                              {a.project}
+                            </Link>
+                          ) : (
+                            a.project
+                          )}
+                        </span>
+                      )}
+                    </span>
+                  </li>
+                );
+              })}
           </ol>
         </div>
       ))}

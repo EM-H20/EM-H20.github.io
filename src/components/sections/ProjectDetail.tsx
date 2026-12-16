@@ -68,7 +68,7 @@ export async function ProjectDetail({ page }: { page: ProjectPage }) {
         <ImageSlot key={image.src} image={image} className="mt-4 max-w-xl" />
       ))}
 
-      <p className="mt-6 text-meta text-fg-subtle">{page.stack.join(" · ")}</p>
+      {page.stack.length > 0 && <p className="mt-6 text-meta text-fg-subtle">{page.stack.join(" · ")}</p>}
 
       {Body && (
         <div className="mt-8">
