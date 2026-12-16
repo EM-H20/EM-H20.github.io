@@ -82,7 +82,7 @@ export const links = {
 } satisfies Record<string, LinkSpec>;
 
 export const hero = {
-  eyebrow: "Flutter Developer · Mobile & Web",
+  eyebrow: "Software Engineer · Mobile, Web & AI Agents",
   name: "홍의민",
   alias: "Elipair",
   motto: "고민은 짧게, 행동은 빠르게",
@@ -395,7 +395,7 @@ export const profilePhoto: ImageSpec = {
 
 export const ogImage: ImageSpec = {
   src: "/images/og.png",
-  alt: "홍의민(Elipair) — Flutter Developer 포트폴리오",
+  alt: "홍의민(Elipair) — Software Engineer 포트폴리오",
   aspect: "og",
   brief: "링크 공유 미리보기 (1200×630) — 이름·역할과 캐릭터. `pnpm og`(scripts/build-og.mjs)로 다시 그린다",
 };

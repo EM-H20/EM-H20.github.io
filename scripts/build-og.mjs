@@ -29,7 +29,7 @@ body { width: 1200px; height: 630px; display: flex; align-items: center; justify
 .name { display: flex; align-items: baseline; gap: 22px; font-family: Display, Body; line-height: 1; }
 .name b { font-size: 104px; font-weight: 700; background: linear-gradient(transparent 62%, #ffe14d 62%); padding: 0 8px; margin-left: -8px; }
 .name span { font-size: 46px; font-weight: 300; }
-.role { margin-top: 30px; font-family: Display, Body; font-size: 38px; font-weight: 300; line-height: 1.2; }
+.role { margin-top: 30px; font-family: Display, Body; font-size: 38px; font-weight: 300; line-height: 1.2; text-wrap: balance; }
 .url { margin-top: 56px; font-size: 26px; color: #6b6b6b; }
 .art { position: relative; flex: none; width: 300px; height: 520px; }
 .art img { position: absolute; left: 20px; bottom: 30px; width: 260px; }

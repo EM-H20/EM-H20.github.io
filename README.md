@@ -1,6 +1,6 @@
 <div align="center">
 
-<a href="https://em-h20.github.io"><img src="public/images/og.png" alt="홍의민(Elipair) — Flutter Developer 포트폴리오" width="720" /></a>
+<a href="https://em-h20.github.io"><img src="public/images/og.png" alt="홍의민(Elipair) — Software Engineer 포트폴리오" width="720" /></a>
 
 # Elipair — 홍의민 포트폴리오
 
