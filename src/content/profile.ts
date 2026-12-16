@@ -29,6 +29,8 @@ export type Project = {
 export type Award = {
   /** 교외 = awarded outside Sejong University; 교내 = inside it. */
   scope: "교외" | "교내";
+  /** Shown in the AWARDS list (same set as the résumé); the rest are counted as "외 N건". */
+  top?: boolean;
   award: string;
   contest: string;
   /** Left out when the project can't be named publicly. */
@@ -360,16 +362,16 @@ export const projects: Project[] = [
 ];
 
 export const awards: Award[] = [
-  { scope: "교외", award: "1st Place", contest: "Google I/O Extended: Hack the Beat · GDG Campus Korea", project: "Party Passport", year: 2026, highlight: true },
-  { scope: "교내", award: "대상", contest: "세종대학교 SW중심대학 · 세종 창업 아이디어 리그", project: "경찰과도둑", year: 2026, highlight: true },
-  { scope: "교내", award: "대상", contest: "2026 세종대학교 컴퓨터공학과 학술제", project: "passQL", year: 2026, highlight: true },
-  { scope: "교내", award: "대상", contest: "창의설계경진대회", project: "Big-Brother", year: 2026, highlight: true },
+  { scope: "교외", top: true, award: "1st Place", contest: "Google I/O Extended: Hack the Beat · GDG Campus Korea", project: "Party Passport", year: 2026, highlight: true },
+  { scope: "교내", top: true, award: "대상", contest: "세종대학교 SW중심대학 · 세종 창업 아이디어 리그", project: "경찰과도둑", year: 2026, highlight: true },
+  { scope: "교내", top: true, award: "대상", contest: "2026 세종대학교 컴퓨터공학과 학술제", project: "passQL", year: 2026, highlight: true },
+  { scope: "교내", top: true, award: "대상", contest: "창의설계경진대회", project: "Big-Brother", year: 2026, highlight: true },
   { scope: "교내", award: "우수상", contest: "제5회 세종 U&I 페스티벌 캡스톤디자인 경진대회", project: "Big-Brother", year: 2026, highlight: false },
-  { scope: "교내", award: "우수상", contest: "세종대학교 창업아이템 경진대회 (22팀 중 6팀 수상)", project: "경찰과도둑", year: 2026, highlight: false },
+  { scope: "교내", top: true, award: "우수상", contest: "세종대학교 창업아이템 경진대회 (22팀 중 6팀 수상)", project: "경찰과도둑", year: 2026, highlight: false },
   { scope: "교내", award: "우수 창업 아이템상", contest: "세종대학교 하반기 입주공모전", project: "경찰과도둑", year: 2026, highlight: false },
   { scope: "교내", award: "특별상", contest: "세종대학교 중앙학술동아리 아롬 데모데이", project: "경찰과도둑", year: 2026, highlight: false },
   { scope: "교내", award: "선정", contest: "세종대학교 창업 동아리 SSUP", project: "경찰과도둑", year: 2026, highlight: false },
-  { scope: "교외", award: "장려상", contest: "서울관광 프롬프톤 (461팀 중 본선 20팀, 6팀 수상)", project: "Re:Seoul", year: 2026, highlight: false },
+  { scope: "교외", top: true, award: "장려상", contest: "서울관광 프롬프톤 (461팀 중 본선 20팀, 6팀 수상)", project: "Re:Seoul", year: 2026, highlight: false },
   { scope: "교내", award: "대상", contest: "세종대학교 창업캠프", project: "트립게더", year: 2025, highlight: true },
   { scope: "교외", award: "본선 진출", contest: "제2회 신격호 롯데 청년기업가대상", project: "트립게더", year: 2025, highlight: false },
   { scope: "교외", award: "우수상", contest: "연합동아리 Seeds 팀 프로젝트", project: "Stocker", year: 2025, highlight: false },

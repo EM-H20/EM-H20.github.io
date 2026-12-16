@@ -16,7 +16,7 @@ export function Awards() {
           <h3 className="mb-3 text-meta text-fg-subtle">{scope}</h3>
           <ol className="divide-y divide-hairline">
             {awards
-              .filter((a) => a.scope === scope)
+              .filter((a) => a.top && a.scope === scope)
               .map((a) => {
                 const slug = awardSlug(a);
                 return (
@@ -44,6 +44,7 @@ export function Awards() {
           </ol>
         </div>
       ))}
+      <p className="mt-6 text-meta text-fg-subtle">외 수상·선정 {awards.filter((a) => !a.top).length}건</p>
     </Section>
   );
 }
