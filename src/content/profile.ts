@@ -4,7 +4,7 @@
 import type { PhosphorName } from "@/components/ui/phosphor";
 
 export type ImageAspect = "phone" | "wide" | "square" | "og";
-export type ImageSpec = { src: string; alt: string; aspect: ImageAspect; brief: string };
+export type ImageSpec = { src: string; alt: string; aspect: ImageAspect; brief: string; caption?: string };
 export type LinkSpec = { label: string; href: string };
 
 export type Project = {
@@ -29,7 +29,7 @@ export type Project = {
 export type Award = {
   /** 교외 = awarded outside Sejong University; 교내 = inside it. */
   scope: "교외" | "교내";
-  /** Shown in the AWARDS list (same set as the résumé); the rest are counted as "외 N건". */
+  /** Shown in the AWARDS list (same set as the résumé); the rest are listed compactly below. */
   top?: boolean;
   award: string;
   contest: string;
@@ -133,10 +133,11 @@ export const featured = {
     { label: "App Store", href: "https://apps.apple.com/us/app/cops-and-robbers-real-chase/id6756843948" },
     { label: "GitHub", href: "https://github.com/cops-and-robbers/cops-and-robbers-FE" },
   ],
+  // The last one is another app of mine (developer's pick, 2026-12-16), so every picture carries its name.
   screens: [
-    phone("cops-and-robbers", 1, "정해진 시간마다 도둑 위치가 지도에 공개되는 화면", "게임 중 지도 화면 — 팀원·상대 위치가 보이는 장면"),
-    phone("cops-and-robbers", 2, "QR 코드로 도둑을 체포하는 화면", "QR 체포 또는 QR 초대 화면"),
-    phone("cops-and-robbers", 3, "실시간 팀 채팅 화면", "팀 채팅 또는 게임 결과(판정) 화면"),
+    { ...phone("cops-and-robbers", 1, "정해진 시간마다 도둑 위치가 지도에 공개되는 화면", "게임 중 지도 화면 — 팀원·상대 위치가 보이는 장면"), caption: "위치 공개" },
+    { ...phone("cops-and-robbers", 2, "3D 동네 지도로 게임 규칙을 알려 주는 튜토리얼 첫 장면", "3D 튜토리얼 화면"), caption: "3D 튜토리얼" },
+    { ...phone("block-drag", 1, "다른 출시 앱 Block Drag의 퍼즐 플레이 화면", "퍼즐 플레이 화면"), caption: "Block Drag" },
   ],
   event: {
     src: "/images/projects/cops-and-robbers/event.jpg",
@@ -651,7 +652,7 @@ export function projectPages(): ProjectPage[] {
       slug: "big-brother",
       name: "Big-Brother",
       symbol: "security-camera",
-      period: "2026.09 – 2026",
+      period: "2026.09 – 2026.12",
       meta: "React · Spring Boot",
       summary: "여러 CCTV의 위험 상황을 찾고 VLM이 자연어로 설명하는 관제 시스템 — 4명 캡스톤 프로젝트",
       badges: ["창의설계경진대회 대상", "세종 U&I 페스티벌 캡스톤디자인 우수상"],
@@ -711,7 +712,8 @@ export function heroInfo(): InfoLine[] {
 
 export function allImages(): ImageSpec[] {
   return [
-    ...featured.screens,
+    // Block Drag's picture also appears here; its own project lists it below.
+    ...featured.screens.filter((image) => image.src.includes(`/${featured.slug}/`)),
     featured.event,
     featured.icon,
     ...projects.flatMap((p) => [...p.images, ...(p.icon ? [p.icon] : [])]),

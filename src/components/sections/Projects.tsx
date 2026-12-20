@@ -79,7 +79,8 @@ function FeaturedProject() {
         <ul className="mt-5 flex gap-2.5">
           {screens.map((image) => (
             <li key={image.src} className="w-24">
-              <ImageSlot image={image} />
+              <ImageSlot image={image} className="border border-hairline" />
+              <p className="mt-1.5 text-center text-[13px] text-fg-subtle">{image.caption}</p>
             </li>
           ))}
         </ul>
