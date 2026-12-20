@@ -9,6 +9,7 @@ const SCOPES: Award["scope"][] = ["교외", "교내"];
 // The project name is the row's one link; its ::after stretches over the whole row, so a click
 // anywhere on the row opens that project's detail page (and hovering the row draws the underline).
 export function Awards() {
+  const rest = awards.filter((a) => !a.top);
   return (
     <Section id="awards" chip="AWARDS">
       {SCOPES.map((scope, i) => (
@@ -44,7 +45,35 @@ export function Awards() {
           </ol>
         </div>
       ))}
-      <p className="mt-6 text-meta text-fg-subtle">외 수상·선정 {awards.filter((a) => !a.top).length}건</p>
+      <div className="mt-8">
+        <h3 className="mb-3 text-meta text-fg-subtle">그 외 {rest.length}건</h3>
+        <ul className="space-y-1.5 text-[15px] text-fg-muted">
+          {rest.map((a) => {
+            const slug = awardSlug(a);
+            return (
+              <li key={`${a.year}-${a.contest}`} className="flex justify-between gap-4">
+                <span>
+                  <span className="text-fg">{a.award}</span> · {a.contest}
+                  {a.project && (
+                    <span className="text-fg-subtle">
+                      {" "}
+                      ·{" "}
+                      {slug ? (
+                        <Link href={`/projects/${slug}`} className="link-draw">
+                          {a.project}
+                        </Link>
+                      ) : (
+                        a.project
+                      )}
+                    </span>
+                  )}
+                </span>
+                <span className="shrink-0 text-meta text-fg-subtle">{a.year}</span>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
     </Section>
   );
 }

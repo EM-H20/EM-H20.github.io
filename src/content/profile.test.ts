@@ -23,8 +23,8 @@ test("awards split into outside-school (교외) and on-campus (교내) groups", 
   assert.equal(awards.filter((a) => a.scope === "교내").length, 10);
 });
 
-// Same six lines as the résumé; everything else is only counted ("외 수상·선정 N건").
-test("the AWARDS list shows six top awards and counts the other eight", () => {
+// Same six lines as the résumé; everything else is listed compactly below them.
+test("the AWARDS list shows six top awards and lists the other eight compactly", () => {
   assert.deepEqual(
     awards.filter((a) => a.top).map((a) => `${a.award} ${a.project}`),
     ["1st Place Party Passport", "대상 경찰과도둑", "대상 passQL", "대상 Big-Brother", "우수상 경찰과도둑", "장려상 Re:Seoul"],
