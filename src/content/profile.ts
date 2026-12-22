@@ -212,13 +212,17 @@ export const projects: Project[] = [
     badges: ["창의설계경진대회 대상", "세종 U&I 페스티벌 캡스톤디자인 우수상"],
     links: [{ label: "GitHub", href: "https://github.com/SJU-Big-Brother" }],
     images: [],
-    // CCTV footage is blurred on purpose: the AI Hub dataset may not be redistributed, and our own footage shows people.
-    gallery: ["관제 화면", "분석 보기 화면", "사건 검토 화면", "AI가 채운 사건 보고서"].map((screen, i): ImageSpec => ({
-      src: `/images/projects/big-brother/gallery/${i + 1}.jpg`,
-      alt: `Big-Brother ${screen} (CCTV 장면은 흐리게 처리)`,
-      aspect: "wide",
-      brief: `Big-Brother ${screen}`,
-    })),
+    // Same screen and demo clips as the public README of github.com/SJU-Big-Brother (AI Hub footage, credited on the page).
+    // Our own footage shows teammates' faces, so it stays out.
+    gallery: [
+      ...gallery("big-brother", "Big-Brother 관제", 1, "wide"),
+      ...["실시간 상황 해설", "위험도 측정과 사건 확정", "사건 보고서 자동 작성", "관제원 판정"].map((scene, i): ImageSpec => ({
+        src: `/images/projects/big-brother/clips/${i + 1}.mp4`,
+        alt: `Big-Brother ${scene} 시연 영상`,
+        aspect: "wide",
+        brief: `Big-Brother ${scene} 녹화`,
+      })),
+    ],
   },
   {
     slug: "tripgether",
