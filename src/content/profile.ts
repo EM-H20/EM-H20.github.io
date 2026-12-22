@@ -212,12 +212,11 @@ export const projects: Project[] = [
     badges: ["창의설계경진대회 대상", "세종 U&I 페스티벌 캡스톤디자인 우수상"],
     links: [{ label: "GitHub", href: "https://github.com/SJU-Big-Brother" }],
     images: [],
-    // Same screen and demo clips as the public README of github.com/SJU-Big-Brother (AI Hub footage, credited on the page).
-    // Our own footage shows teammates' faces, so it stays out.
+    // Footage the team shot and acted in itself. The AI Hub clips are not for redistribution, so they stay out of the gallery.
     gallery: [
-      ...gallery("big-brother", "Big-Brother 관제", 1, "wide"),
-      ...["실시간 상황 해설", "위험도 측정과 사건 확정", "사건 보고서 자동 작성", "관제원 판정"].map((scene, i): ImageSpec => ({
-        src: `/images/projects/big-brother/clips/${i + 1}.mp4`,
+      { src: "/images/projects/big-brother/demo/screen.jpg", alt: "Big-Brother 분석 화면: 카메라 세 대의 영상과 위험도", aspect: "wide", brief: "Big-Brother 분석 화면" },
+      ...["위험도 측정과 사건 확정", "실시간 상황 해설", "관제원 판정", "사건 보고서 자동 작성"].map((scene, i): ImageSpec => ({
+        src: `/images/projects/big-brother/demo/${i + 1}.mp4`,
         alt: `Big-Brother ${scene} 시연 영상`,
         aspect: "wide",
         brief: `Big-Brother ${scene} 녹화`,
