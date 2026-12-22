@@ -133,11 +133,10 @@ export const featured = {
     { label: "App Store", href: "https://apps.apple.com/us/app/cops-and-robbers-real-chase/id6756843948" },
     { label: "GitHub", href: "https://github.com/cops-and-robbers/cops-and-robbers-FE" },
   ],
-  // The last one is another app of mine (developer's pick, 2026-12-16), so every picture carries its name.
   screens: [
     { ...phone("cops-and-robbers", 1, "정해진 시간마다 도둑 위치가 지도에 공개되는 화면", "게임 중 지도 화면 — 팀원·상대 위치가 보이는 장면"), caption: "위치 공개" },
     { ...phone("cops-and-robbers", 2, "3D 동네 지도로 게임 규칙을 알려 주는 튜토리얼 첫 장면", "3D 튜토리얼 화면"), caption: "3D 튜토리얼" },
-    { ...phone("block-drag", 1, "다른 출시 앱 Block Drag의 퍼즐 플레이 화면", "퍼즐 플레이 화면"), caption: "Block Drag" },
+    { ...phone("cops-and-robbers", 3, "QR 코드로 도둑을 체포하는 화면", "QR 체포 화면"), caption: "QR 체포" },
   ],
   event: {
     src: "/images/projects/cops-and-robbers/event.jpg",
@@ -201,6 +200,25 @@ export const projects: Project[] = [
       { src: "/images/projects/passql/clips/2.mp4", alt: "passQL 당겨서 새로고침 웨이브 점과 하단 탭 전환", aspect: "phone", brief: "새로고침·탭 전환 녹화" },
       ...gallery("passql", "passQL", 14),
     ],
+  },
+  {
+    slug: "big-brother",
+    tier: 2,
+    name: "Big-Brother",
+    symbol: "security-camera",
+    summary: "여러 CCTV의 위험 상황을 찾아 말로 설명하는 관제 시스템 — 4명 캡스톤 프로젝트",
+    stack: ["React", "TypeScript", "Spring Boot"],
+    period: "2026.09 – 2026.12",
+    badges: ["창의설계경진대회 대상", "세종 U&I 페스티벌 캡스톤디자인 우수상"],
+    links: [{ label: "GitHub", href: "https://github.com/SJU-Big-Brother" }],
+    images: [],
+    // CCTV footage is blurred on purpose: the AI Hub dataset may not be redistributed, and our own footage shows people.
+    gallery: ["관제 화면", "분석 보기 화면", "사건 검토 화면", "AI가 채운 사건 보고서"].map((screen, i): ImageSpec => ({
+      src: `/images/projects/big-brother/gallery/${i + 1}.jpg`,
+      alt: `Big-Brother ${screen} (CCTV 장면은 흐리게 처리)`,
+      aspect: "wide",
+      brief: `Big-Brother ${screen}`,
+    })),
   },
   {
     slug: "tripgether",
@@ -648,20 +666,6 @@ export function projectPages(): ProjectPage[] {
       gallery: [],
       photos: [],
     },
-    {
-      slug: "big-brother",
-      name: "Big-Brother",
-      symbol: "security-camera",
-      period: "2026.09 – 2026.12",
-      meta: "React · Spring Boot",
-      summary: "여러 CCTV의 위험 상황을 찾고 VLM이 자연어로 설명하는 관제 시스템 — 4명 캡스톤 프로젝트",
-      badges: ["창의설계경진대회 대상", "세종 U&I 페스티벌 캡스톤디자인 우수상"],
-      shipped: false,
-      stack: ["React", "TypeScript", "Vite", "TanStack Query", "zustand", "Spring Boot"],
-      links: [{ label: "GitHub", href: "https://github.com/SJU-Big-Brother" }],
-      gallery: [],
-      photos: [],
-    },
     // Acquired by the organizer: no code or implementation is shown, only what the press has published.
     {
       slug: "re-seoul",
@@ -712,8 +716,7 @@ export function heroInfo(): InfoLine[] {
 
 export function allImages(): ImageSpec[] {
   return [
-    // Block Drag's picture also appears here; its own project lists it below.
-    ...featured.screens.filter((image) => image.src.includes(`/${featured.slug}/`)),
+    ...featured.screens,
     featured.event,
     featured.icon,
     ...projects.flatMap((p) => [...p.images, ...(p.icon ? [p.icon] : [])]),

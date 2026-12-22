@@ -1,15 +1,68 @@
 ## 배경
 
-**Big-Brother**는 여러 대의 CCTV 영상에서 위험 상황을 찾고, VLM이 그 상황을 말로 설명해 주는 관제 시스템입니다. 세종대학교 캡스톤 프로젝트로 4명이 만들었습니다.
+지자체 관제센터에서는 한 사람이 CCTV를 평균 **477대** 맡습니다(2024년). 정부가 권고한 50대의 9배가 넘습니다.
 
-역할은 풀스택, 클라우드·문서, VLM, YOLO 탐지로 나눴습니다. 다만 애자일로 움직여서, 손이 빈 사람이 다음 일을 맡았습니다. 저는 풀스택을 맡아 프론트엔드와 백엔드를 연결했고, 여러 카메라의 결과를 합치는 융합 벤치도 만들었습니다.
+현장에는 이미 AI가 위험 장면을 골라 주는 시스템이 있었습니다. 그런데 광진구 통합관제센터의 현직 관제원 8명에게 설문하니, **7명이 AI의 오탐을 문제로 꼽았습니다.** "오탐이 비중을 많이 차지 / 나중엔 그 부분에 무감각해짐"이라는 답도 있었습니다.
+
+**Big-Brother**는 여러 대의 CCTV에서 폭행·강도·납치를 찾아 경보 하나로 묶고, 무슨 상황인지 말로 설명해 주는 관제 시스템입니다. 세종대학교 캡스톤 프로젝트로 4명이 만들었고, 2026년 12월 창의설계경진대회에서 대상을 받았습니다.
 
 ## 맡은 역할
 
-- **프론트엔드** — React·Vite, TanStack Query, 관제 화면
-- **백엔드 연동** — Spring Boot API, AI 결과를 WebSocket으로 받는 흐름
-- **다중 시점 융합 벤치** — 카메라 여러 대의 결과를 합치는 설정을 비교·평가하는 도구
+팀은 백엔드·배포, 행동 판별 모델, 영상 융합·VLM, 그리고 제가 맡은 관제 화면으로 나눴습니다.
+
+- **관제 화면(React)** — 실시간 관제, 분석 보기, 사건 검토, 보고서, 카메라 관리
+- **화면에 필요한 서버 API(Spring Boot)** — 카메라·분석 작업·사건 판정·보고서 저장. 서버 기반과 배포는 팀원
+- **발표 자료와 포스터**
 - **지식 볼트 도입** — 회의 녹취로 세컨드브레인을 세우고, 과제물 초안을 뽑아 팀이 검토
+
+초기에는 카메라별 점수를 합치는 방식을 비교하는 실험 도구도 만들었습니다. 최종 시스템의 융합은 팀원이 구현했습니다.
+
+## 어떻게 동작하나
+
+<a href="/images/projects/big-brother/architecture.jpg" target="_blank" rel="noreferrer" className="my-6 block overflow-x-auto rounded-btn border border-hairline">
+  <img src="/images/projects/big-brother/architecture.jpg" alt="카메라 영상이 AI 파이프라인(객체 탐지, ID 추적, 행동 판별, 사건 판정, 다중 시점 융합, VLM 설명)을 거쳐 서버에 저장되고 관제 화면에 경보·사건 설명·실시간 자막·보고서로 뜨는 구조" width="2000" height="600" className="h-auto w-full min-w-[720px]" />
+</a>
+
+- **경보가 먼저, 설명은 나중** — 행동 판별 모델이 위험을 확정하면 바로 경보를 냅니다. VLM은 확정된 사건만 설명합니다.
+- **사건 하나에 경보 하나** — 카메라 한 대라도 확정하면 알리고, 같은 시간에 다른 카메라가 본 것은 같은 사건으로 묶습니다.
+- **마지막 판단은 사람** — 관제원이 "사건 맞음"과 "사건 아님"을 고르고, 그 기록을 재학습 데이터로 쌓습니다.
+- **보고서는 검수만** — 일시·장소·유형은 기록에서, 사건 내용은 AI가 채웁니다.
+
+## 실험 결과
+
+시험용 30사건(영상 84편)으로 팀이 측정했습니다. 비교 대상은 **공개 VLM(Gemma 4 26B)에 영상만 주고 위험한지 묻는 방식**입니다.
+
+<div className="my-6">
+  <table className="w-full text-left text-meta text-fg-muted">
+    <thead className="border-b border-hairline text-fg-subtle">
+      <tr><th className="py-2 pr-3 font-normal">항목</th><th className="py-2 pr-3 font-normal">공개 VLM만</th><th className="py-2 font-normal">Big-Brother</th></tr>
+    </thead>
+    <tbody className="tabular-nums">
+      <tr className="border-b border-hairline"><td className="py-2 pr-3">실제 사건을 잡은 비율 (재현율)</td><td className="py-2 pr-3">63.3% (19/30)</td><td className="py-2 font-semibold text-fg">96.7% (29/30)</td></tr>
+      <tr className="border-b border-hairline"><td className="py-2 pr-3">경보 중 진짜 사건의 비율 (정밀도)</td><td className="py-2 pr-3">25.0%</td><td className="py-2 font-semibold text-fg">87.9%</td></tr>
+      <tr className="border-b border-hairline"><td className="py-2 pr-3">둘을 합친 점수 (F1)</td><td className="py-2 pr-3">35.8%</td><td className="py-2 font-semibold text-fg">92.1%</td></tr>
+      <tr><td className="py-2 pr-3">시간당 잘못 울린 경보</td><td className="py-2 pr-3">22.18건</td><td className="py-2 font-semibold text-fg">1.56건 (93% 감소)</td></tr>
+    </tbody>
+  </table>
+</div>
+
+- **여러 대를 합치면 덜 놓칩니다.** 카메라 한 대씩 보면 재현율이 평균 85.7%였고, 합치면 96.7%였습니다. 다만 가장 잘 보이는 카메라(96.7%)를 넘지는 못했습니다. 어느 카메라가 잘 보일지 미리 알 수 없어서 합칩니다.
+- **중복 경보가 줄었습니다.** 개발용 영상에서 카메라별 경보 172건이 현장 경보 80건으로 묶였습니다.
+- **설명은 13초 안에 나옵니다.** 경보 장면이 들어온 뒤 사건 설명이 기록되기까지 95%가 12.75초 안에 끝났습니다.
+
+**아직 못 푼 것도 있습니다.**
+
+- **사건의 종류는 잘 못 맞힙니다.** 사건이 났다는 것은 찾지만, 폭행·강도·납치 중 무엇인지 맞힌 비율은 30%(9/30)였습니다.
+- **연출한 영상으로 잰 값입니다.** 실제 CCTV에서의 성능은 아직 검증하지 않았습니다.
+- **오경보를 더 줄인 모델은 쓰지 않았습니다.** 개발용 영상에서 오경보가 30건에서 5건으로 줄었지만, 경보까지 걸리는 시간이 2.6초에서 20.1초로 늘었습니다.
+
+## 포스터
+
+<a href="/images/projects/big-brother/poster.jpg" target="_blank" rel="noreferrer" className="my-6 block max-w-md">
+  <img src="/images/projects/big-brother/poster.jpg" alt="창의설계경진대회 포스터 — 프로젝트 배경, 다중시점 융합, 주요 기능, 시스템 구조, 결과, 기대효과" width="1400" height="2014" loading="lazy" className="h-auto w-full rounded-btn border border-hairline" />
+</a>
+
+창의설계경진대회에 낸 포스터입니다. 누르면 크게 볼 수 있습니다. 위 화면 캡처의 CCTV 장면은 학습 데이터 이용 조건과 출연자 보호를 위해 흐리게 처리했습니다.
 
 ## 일한 방식
 
@@ -52,7 +105,7 @@
 
 **백엔드 구현은 AI 서브에이전트들이 나눠 맡았습니다.**
 
-- **한 일**: AI 결과를 실시간으로 받는 백엔드 작업을 여섯 단계로 나누고, 단계마다 구현 에이전트와 리뷰 에이전트를 따로 두었습니다.
+- **한 일**: AI 결과를 실시간으로 받는 백엔드 작업을 여섯 단계로 나누고, 단계마다 구현 에이전트와 리뷰 에이전트를 따로 두었습니다. 처음에는 WebSocket으로 받게 만들었고, 최종 시스템은 REST로 받아 SSE로 화면에 보냅니다.
 - **제 몫**: 에이전트가 정할 수 없는 제품 판단을 내렸습니다. VLM 담당 팀원의 샘플 데이터를 쓰고, 추정값은 화면에 추정이라고 표시하기로 했습니다.
 
 ## 배운 점
@@ -61,4 +114,4 @@
 - **오래 지켜보는 화면은 평소에 조용해야 합니다.** 색과 움직임이 늘 있으면, 정작 경보가 떠도 눈이 반응하지 않습니다.
 - **자동으로 꺼지는 경보는 대응이 끝났다는 신호로 읽힙니다.** 사람이 할 일이 남았으면 사람이 끄게 둡니다.
 
-{/* 출처: Big-Brother-brain/knowledge — decisions/DEC-0080(관제원 창 경고 카드, 설명 지연, 고정 높이 슬롯·빈 상태, 약 200px 밀림; 2026-10-04 개발자 세션 제안), lessons/LSN-0010(y≈122→318, 고정 후 319px), reports/2026-09-28-requirements-analysis.md UC-16 A4·FR-16 세부 6(EM-H20 커밋 cb1aa0a·2415ab8, 문서 담당 팀원의 최종 PDF 9d2fac0 2026-10-08). Big-Brother-BE/.superpowers/sdd/2026-10-13-ai-ws-ingest/progress.md(태스크별 구현·리뷰 에이전트, Ruling R1의 export_fe 샘플·가정 값 표시는 사용자 판단). 팀 구성(풀스택·클라우드/문서·VLM·YOLO 탐지, 애자일)은 개발자 설명(2026-10-16). 볼트 도입은 meetings/2026-09-06-role-split-and-week1-plan.md 액션 아이템 9. 분석 화면 리디자인·색·판단 전 경고는 docs/DOC-0106-analysis-view-redesign-principles-and-references(원칙 표, 시안 19판), decisions/DEC-0129·0130·0131·0132·0134·0135·0136, lessons/LSN-0023; FE PR #21·#23·#25(작성자 EM-H20, 2026-11-11 머지) */}
+{/* 출처: Big-Brother-brain/knowledge — decisions/DEC-0080(관제원 창 경고 카드, 설명 지연, 고정 높이 슬롯·빈 상태, 약 200px 밀림; 2026-10-04 개발자 세션 제안), lessons/LSN-0010(y≈122→318, 고정 후 319px), reports/2026-09-28-requirements-analysis.md UC-16 A4·FR-16 세부 6(EM-H20 커밋 cb1aa0a·2415ab8, 문서 담당 팀원의 최종 PDF 9d2fac0 2026-10-08). Big-Brother-BE/.superpowers/sdd/2026-10-13-ai-ws-ingest/progress.md(태스크별 구현·리뷰 에이전트, Ruling R1의 export_fe 샘플·가정 값 표시는 사용자 판단). 팀 구성(풀스택·클라우드/문서·VLM·YOLO 탐지, 애자일)은 개발자 설명(2026-10-16). 볼트 도입은 meetings/2026-09-06-role-split-and-week1-plan.md 액션 아이템 9. 분석 화면 리디자인·색·판단 전 경고는 docs/DOC-0106-analysis-view-redesign-principles-and-references(원칙 표, 시안 19판), decisions/DEC-0129·0130·0131·0132·0134·0135·0136, lessons/LSN-0023; FE PR #21·#23·#25(작성자 EM-H20, 2026-11-11 머지). 2026-12-22 갱신(캡스톤 종료): 배경·역할·실험 결과·한계는 reports/2026-11-30-capstone-final-report.md(1.1절 477대·설문 8명 중 7명, 표 4·5·6, 3.8·3.9절, 표 22 업무 분담; 표 4는 2026-11-09 측정, 종류 정확도는 12-01 최종 코드 기록에서 20.0%), DOC-0148(융합 효과는 단일 시점 합산 85.7% 기준으로 적을 것), 융합 구현 담당은 DEC-0089·표 22, 서버 API는 BE git log --author=EM-H20(13a5daf·6a2deb2·a3f92db 이하), 대상 수상일 2026-12-11은 FE README. 구조 그림·포스터는 Big-Brother-vlm/.github/readme, 화면은 reports/assets/capstone-final. AI Hub 영상 재배포 금지(DEC-0091·0092·0102)라 화면 캡처의 CCTV 장면은 흐리게 처리, 포스터는 개발자 결정(2026-12-22)으로 원본 그대로 */}

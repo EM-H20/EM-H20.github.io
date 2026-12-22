@@ -99,6 +99,10 @@ test("app icons point at the committed png files", () => {
   ]);
 });
 
+test("featured screens all belong to the featured project", () => {
+  for (const { src } of featured.screens) assert.ok(src.startsWith(`/images/projects/${featured.slug}/`), src);
+});
+
 test("Second Brain Template lives in AX-Native, not in the project list", () => {
   assert.equal(ax.tool.name, "Second Brain Template");
   assert.ok(!projects.some((p) => p.name === ax.tool.name), "listed twice");
@@ -118,7 +122,7 @@ test("RuleBook is described as the attendance/penalty app its code implements", 
 
 test("every project, featured included, has a detail page with a unique slug", () => {
   const slugs = projectPages().map((p) => p.slug);
-  assert.deepEqual(slugs, [featured.slug, ...projects.map((p) => p.slug), ax.tool.slug, "festa", "big-brother", "re-seoul"]);
+  assert.deepEqual(slugs, [featured.slug, ...projects.map((p) => p.slug), ax.tool.slug, "festa", "re-seoul"]);
   assert.equal(new Set(slugs).size, slugs.length);
 });
 
