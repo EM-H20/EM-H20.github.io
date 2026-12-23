@@ -115,8 +115,8 @@ export const featured = {
   period: "2025.10 – 2026",
   platform: "Flutter · Android & iOS",
   role: "Flutter 앱 설계·구현 · GitHub Actions/Fastlane 배포 자동화 · UX 개선",
-  // 좀비 모드 is announced, not released (developer, 2026-11-27); the other two are GameMode values in the app.
-  modes: ["경찰과 도둑", "술래잡기", "좀비 모드(곧 추가)"],
+  // All three are GameMode values in the app; 좀비 모드 is live on both stores (App Store 4.3.8, 2026-12-09).
+  modes: ["경찰과 도둑", "술래잡기", "좀비 모드"],
   features: ["실시간 위치 공유", "QR 체포·초대", "팀별 채팅", "무전기", "구역 축소", "자동 게임 판정", "2~50명 플레이"],
   stack: ["Flutter", "Riverpod", "Dio/Retrofit", "Google Maps", "WebSocket(STOMP)", "Firebase", "AdMob", "Kotlin·Swift(MethodChannel)"],
   badges: [
@@ -137,6 +137,7 @@ export const featured = {
     { ...phone("cops-and-robbers", 1, "정해진 시간마다 도둑 위치가 지도에 공개되는 화면", "게임 중 지도 화면 — 팀원·상대 위치가 보이는 장면"), caption: "위치 공개" },
     { ...phone("cops-and-robbers", 2, "3D 동네 지도로 게임 규칙을 알려 주는 튜토리얼 첫 장면", "3D 튜토리얼 화면"), caption: "3D 튜토리얼" },
     { ...phone("cops-and-robbers", 3, "QR 코드로 도둑을 체포하는 화면", "QR 체포 화면"), caption: "QR 체포" },
+    { ...phone("cops-and-robbers", 4, "좀비로 뽑힌 사람에게 '생존자를 찾아 모두 감염시켜요'라고 알려 주는 역할 공개 화면", "좀비 모드 역할 공개 화면"), caption: "좀비 모드" },
   ],
   event: {
     src: "/images/projects/cops-and-robbers/event.jpg",
@@ -145,7 +146,7 @@ export const featured = {
     brief: "서울대학페스티벌 등 행사 부스 현장 사진",
   } satisfies ImageSpec,
   icon: appIcon("cops-and-robbers", "경찰과도둑"),
-  gallery: [...clips("cops-and-robbers", "경찰과도둑", 1), ...gallery("cops-and-robbers", "경찰과도둑", 8)],
+  gallery: [...clips("cops-and-robbers", "경찰과도둑", 2), ...gallery("cops-and-robbers", "경찰과도둑", 11)],
 };
 
 export const projects: Project[] = [
