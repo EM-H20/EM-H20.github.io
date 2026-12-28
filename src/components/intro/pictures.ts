@@ -1,3 +1,5 @@
+import { FIELDS, LINES, ME } from "@/content/vault";
+
 // The line drawings the intro's dot cloud turns into, one per kind of work; section headings reuse them as marks. Each is only the object itself, drawn on the
 // engine's 440-line grid inside one shared box so neighbours pair row by row and column by column.
 // Nothing is added to help the dots pair: dots with no partner on their line fade during the turn.
@@ -115,7 +117,29 @@ export const drawAgent: Draw = (g) => {
   spark(g, CX - 100, y + 22, 9);
 };
 
-export const PICTURES = { phone: drawPhone, browser: drawBrowser, agent: drawAgent } as const;
+/** 발자취: the vault seen flat — me, the fields and every project, joined by lines. vault3d.ts takes over from it. */
+export const drawVault: Draw = (g) => {
+  for (const { a, b, cross } of LINES) {
+    pen(g, cross ? 1.2 : 2.4);
+    line(g, a.x, a.y, b.x, b.y);
+  }
+  pen(g, 3.5);
+  // Circles sit on the lines, so each is emptied before its ring is drawn.
+  const ring = (x: number, y: number, r: number) => {
+    g.save();
+    g.globalCompositeOperation = "destination-out";
+    dot(g, x, y, r);
+    g.restore();
+    dot(g, x, y, r, false);
+  };
+  for (const field of FIELDS) {
+    ring(field.x, field.y, 14);
+    for (const p of field.projects) ring(p.x, p.y, 17);
+  }
+  ring(ME.x, ME.y, 29);
+};
+
+export const PICTURES = { phone: drawPhone, browser: drawBrowser, agent: drawAgent, vault: drawVault } as const;
 export type PictureName = keyof typeof PICTURES;
 
 /** Draws a picture into `canvas`, cropped to the drawing itself so it lines up with the text beside it. */

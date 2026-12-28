@@ -92,10 +92,10 @@ export const hero = {
   contactLine: "채용·협업 제안은 메일로 연락해 주세요.",
 };
 
-// The home page's scroll intro: one word under each picture (character, phone, browser, robot, character again),
+// The home page's scroll intro: one word under each picture (character, phone, browser, robot, vault, character again),
 // and what the character says before the page opens.
 export const intro = {
-  labels: ["어서오고~", "앱", "웹", "AX-Native", ""],
+  labels: ["어서오고~", "앱", "웹", "AX-Native", "발자취", ""],
   bubble: "보러 갈까요?",
 };
 
