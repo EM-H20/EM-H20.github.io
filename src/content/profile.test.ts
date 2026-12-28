@@ -6,7 +6,7 @@ import { phosphor } from "../components/ui/phosphor.ts";
 
 test("hero stats are derived from awards and shipped apps", () => {
   assert.deepEqual(heroStats(), [
-    "수상·선정 14건",
+    "수상·선정 15건",
     "스토어 출시 앱 3개",
     "Google I/O Extended 1st Place",
   ]);
@@ -20,16 +20,16 @@ test("awards split into outside-school (교외) and on-campus (교내) groups", 
     "제2회 신격호 롯데 청년기업가대상",
     "연합동아리 Seeds 팀 프로젝트",
   ]);
-  assert.equal(awards.filter((a) => a.scope === "교내").length, 10);
+  assert.equal(awards.filter((a) => a.scope === "교내").length, 11);
 });
 
 // Same six lines as the résumé; everything else is listed compactly below them.
-test("the AWARDS list shows six top awards and lists the other eight compactly", () => {
+test("the AWARDS list shows six top awards and lists the other nine compactly", () => {
   assert.deepEqual(
     awards.filter((a) => a.top).map((a) => `${a.award} ${a.project}`),
-    ["1st Place Party Passport", "대상 경찰과도둑", "대상 passQL", "대상 Big-Brother", "우수상 경찰과도둑", "장려상 Re:Seoul"],
+    ["1st Place Party Passport", "장려상 Re:Seoul", "대상 경찰과도둑", "대상 passQL", "대상 Big-Brother", "우수상 경찰과도둑"],
   );
-  assert.equal(awards.filter((a) => !a.top).length, 8);
+  assert.equal(awards.filter((a) => !a.top).length, 9);
 });
 
 test("shipped names list the featured app first, then shipped projects", () => {
@@ -76,7 +76,7 @@ test("hero info lines are derived from profile data", () => {
     { label: "Email", value: "elipair0106@gmail.com" },
     { label: "Education", value: "세종대학교 컴퓨터공학과 · AI Advanced Microdegree" },
     { label: "Certification", value: "SQLD (2026.03 취득)" },
-    { label: "Awards", value: "Google I/O Extended 1st Place 외 수상·선정 13건" },
+    { label: "Awards", value: "Google I/O Extended 1st Place 외 수상·선정 14건" },
     { label: "Shipped", value: "경찰과도둑 · Block Drag · RuleBook" },
   ]);
 });
@@ -129,15 +129,16 @@ test("every project, featured included, has a detail page with a unique slug", (
 test("every award row opens the detail page of its project", () => {
   assert.deepEqual(awards.map(awardSlug), [
     "party-passport",
+    "re-seoul",
     "cops-and-robbers",
     "passql",
     "big-brother",
     "big-brother",
+    "big-brother",
     "cops-and-robbers",
     "cops-and-robbers",
     "cops-and-robbers",
     "cops-and-robbers",
-    "re-seoul",
     "tripgether",
     "tripgether",
     "stocker",

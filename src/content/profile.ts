@@ -117,7 +117,7 @@ export const featured = {
   role: "Flutter 앱 설계·구현 · GitHub Actions/Fastlane 배포 자동화 · UX 개선",
   // All three are GameMode values in the app; 좀비 모드 is live on both stores (App Store 4.3.8, 2026-12-09).
   modes: ["경찰과 도둑", "술래잡기", "좀비 모드"],
-  features: ["실시간 위치 공유", "QR 체포·초대", "팀별 채팅", "무전기", "구역 축소", "자동 게임 판정", "2~50명 플레이"],
+  features: ["실시간 위치 공유", "QR 체포·초대", "팀별 채팅", "무전기", "구역 축소", "자동 게임 판정", "2~50명 플레이", "한국어·영어·일본어·스페인어"],
   stack: ["Flutter", "Riverpod", "Dio/Retrofit", "Google Maps", "WebSocket(STOMP)", "Firebase", "AdMob", "Kotlin·Swift(MethodChannel)"],
   badges: [
     "세종 창업 아이디어 리그 대상",
@@ -146,7 +146,7 @@ export const featured = {
     brief: "서울대학페스티벌 등 행사 부스 현장 사진",
   } satisfies ImageSpec,
   icon: appIcon("cops-and-robbers", "경찰과도둑"),
-  gallery: [...clips("cops-and-robbers", "경찰과도둑", 2), ...gallery("cops-and-robbers", "경찰과도둑", 11)],
+  gallery: [...clips("cops-and-robbers", "경찰과도둑", 3), ...gallery("cops-and-robbers", "경찰과도둑", 13)],
 };
 
 export const projects: Project[] = [
@@ -210,7 +210,7 @@ export const projects: Project[] = [
     summary: "여러 CCTV의 위험 상황을 찾아 말로 설명하는 관제 시스템 — 4명 캡스톤 프로젝트",
     stack: ["React", "TypeScript", "Spring Boot"],
     period: "2026.09 – 2026.12",
-    badges: ["창의설계경진대회 대상", "세종 U&I 페스티벌 캡스톤디자인 우수상"],
+    badges: ["창의설계경진대회 대상", "공학교육인증 창의설계 경진대회 은상", "세종 U&I 페스티벌 캡스톤디자인 우수상"],
     links: [{ label: "GitHub", href: "https://github.com/SJU-Big-Brother" }],
     images: [],
     // Footage the team shot and acted in itself. The AI Hub clips are not for redistribution, so they stay out of the gallery.
@@ -386,15 +386,16 @@ export const projects: Project[] = [
 
 export const awards: Award[] = [
   { scope: "교외", top: true, award: "1st Place", contest: "Google I/O Extended: Hack the Beat · GDG Campus Korea", project: "Party Passport", year: 2026, highlight: true },
+  { scope: "교외", top: true, award: "장려상", contest: "서울관광 프롬프톤 (461팀 중 상위 6팀)", project: "Re:Seoul", year: 2026, highlight: true },
   { scope: "교내", top: true, award: "대상", contest: "세종대학교 SW중심대학 · 세종 창업 아이디어 리그", project: "경찰과도둑", year: 2026, highlight: true },
   { scope: "교내", top: true, award: "대상", contest: "2026 세종대학교 컴퓨터공학과 학술제", project: "passQL", year: 2026, highlight: true },
   { scope: "교내", top: true, award: "대상", contest: "창의설계경진대회", project: "Big-Brother", year: 2026, highlight: true },
+  { scope: "교내", award: "은상", contest: "제15회 교내 공학교육인증 창의설계 경진대회", project: "Big-Brother", year: 2026, highlight: false },
   { scope: "교내", award: "우수상", contest: "제5회 세종 U&I 페스티벌 캡스톤디자인 경진대회", project: "Big-Brother", year: 2026, highlight: false },
   { scope: "교내", top: true, award: "우수상", contest: "세종대학교 창업아이템 경진대회 (22팀 중 6팀 수상)", project: "경찰과도둑", year: 2026, highlight: false },
   { scope: "교내", award: "우수 창업 아이템상", contest: "세종대학교 하반기 입주공모전", project: "경찰과도둑", year: 2026, highlight: false },
   { scope: "교내", award: "특별상", contest: "세종대학교 중앙학술동아리 아롬 데모데이", project: "경찰과도둑", year: 2026, highlight: false },
   { scope: "교내", award: "선정", contest: "세종대학교 창업 동아리 SSUP", project: "경찰과도둑", year: 2026, highlight: false },
-  { scope: "교외", top: true, award: "장려상", contest: "서울관광 프롬프톤 (461팀 중 본선 20팀, 6팀 수상)", project: "Re:Seoul", year: 2026, highlight: false },
   { scope: "교내", award: "대상", contest: "세종대학교 창업캠프", project: "트립게더", year: 2025, highlight: true },
   { scope: "교외", award: "본선 진출", contest: "제2회 신격호 롯데 청년기업가대상", project: "트립게더", year: 2025, highlight: false },
   { scope: "교외", award: "우수상", contest: "연합동아리 Seeds 팀 프로젝트", project: "Stocker", year: 2025, highlight: false },
@@ -678,7 +679,7 @@ export function projectPages(): ProjectPage[] {
       period: "2026.12",
       meta: "서울관광 MCP 활용",
       summary: "서울관광 MCP에서 빠진 다국어 정보를 찾아, 현장 응답자의 근거 노트로 채워 다시 제공하는 플랫폼",
-      badges: ["서울관광 프롬프톤 장려상"],
+      badges: ["서울관광 프롬프톤 장려상 (461팀 중 상위 6팀)"],
       shipped: false,
       stack: [],
       links: [
