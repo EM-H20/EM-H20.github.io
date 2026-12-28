@@ -6,6 +6,7 @@ import { HowIWork } from "@/components/sections/HowIWork";
 import type { Metadata } from "next";
 import { Projects } from "@/components/sections/Projects";
 import { Intro } from "@/components/intro/Intro";
+import { Vault } from "@/components/intro/Vault";
 import { hero, intro, links } from "@/content/profile";
 import { baseOpenGraph, site } from "@/lib/site";
 
@@ -35,7 +36,7 @@ export default function Home() {
   return (
     <main className="flex-1 pb-8">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(profileJsonLd).replace(/</g, "\\u003c") }} />
-      <Intro labels={intro.labels} bubble={intro.bubble}>
+      <Intro labels={intro.labels} bubble={intro.bubble} vault={<Vault />}>
         <Hero />
       </Intro>
       <Projects />

@@ -1,8 +1,9 @@
 // Scroll-driven entrance of the home page. The markup comes from Intro.tsx and the hero it wraps; this file only reads
 // it, draws on the two canvases and sets inline styles. Scrolling turns one cloud of dots through character → phone →
-// browser → robot → character; the character then says a line, the line pops as a firework, and the dots burst and
+// browser → robot → vault (vault3d.ts: opens into 3D, its icons can be pressed) → character; the character then says a line, the line pops as a firework, and the dots burst and
 // gather again as the hero, which has been waiting behind the stage.
 import { PICTURES } from "./pictures";
+import { mountVault } from "./vault3d";
 
 type Box = { x: number; y: number; half: number };
 type Cloud = {
@@ -17,10 +18,12 @@ export type Engine = { create(canvas: HTMLCanvasElement, options: Record<string,
 export type IntroOptions = { labels: readonly string[] };
 
 // Lengths in screens of scrolling.
-const TURNS = 4;
+const TURNS = 5;
+const VAULT = 4; // the step at which the vault is whole
 const TURN_LEN = 0.7;
 const PROFILE_HOLD = 0.6; // the returning character is held whole (and speaks) before it bursts
-const INTRO_LEN = TURNS * TURN_LEN + PROFILE_HOLD;
+const VAULT_HOLD = 0.7; // the vault is held so its projects can be read and pressed
+const INTRO_LEN = TURNS * TURN_LEN + VAULT_HOLD + PROFILE_HOLD;
 const DIVE_LEN = 2.2; // the burst and the gathering
 const FIREWORK_END = 0.3; // share of the dive the firework lasts
 const SPARKS = ["#0f1010", "#f5b800", "#6fbf7f", "#f29a8e"]; // ink, the site's yellow, the leaf, the blush
@@ -142,6 +145,7 @@ export function mountIntro(root: HTMLElement, engine: Engine, { labels }: IntroO
   const cap = q(".intro-cap");
   const cue = q(".intro-cue");
   const bubble = q(".intro-bubble");
+  const vault = mountVault(q(".intro-vault"));
   const first = q(".intro-first");
   const hello = q(".intro-hello");
   const heroImg = q<HTMLImageElement>(".intro-hello img"); // the profile: the same picture the dots draw
@@ -152,6 +156,9 @@ export function mountIntro(root: HTMLElement, engine: Engine, { labels }: IntroO
   let burst = 0;
   let shownLabel = -1;
   let alive = true;
+  let vaultGoal = 0; // 1 while the vault is the picture in front
+  let vaultOpen = 0; // follows it with a little inertia
+  let landed = 0; // the real profile image has taken over from the dots
   let ready = false; // the cloud's pictures are rasterized
   let raf = 0;
   let DW = 0;
@@ -289,6 +296,9 @@ export function mountIntro(root: HTMLElement, engine: Engine, { labels }: IntroO
         dctx.fillRect(px - 0.8, py - 0.8, 1.6, 1.6);
       }
     }
+    vaultOpen += (vaultGoal - vaultOpen) * 0.09;
+    vault.draw(now, vaultOpen);
+    cv.style.opacity = String((1 - landed) * (1 - clamp(vaultOpen * 2.5 - 0.4))); // the dots give way to the 3D vault
     drawFirework(now, base);
     dctx.globalAlpha = 1;
     raf = requestAnimationFrame(frame);
@@ -297,12 +307,13 @@ export function mountIntro(root: HTMLElement, engine: Engine, { labels }: IntroO
   // ---- the cloud ----
   const picture = { image: heroImg.currentSrc || heroImg.src, color: "image", edgeBoost: 7 };
   const cloud = engine.create(cv, {
-    // The robot keeps a small share of the last pair's dots, so the character that returns is as dense as the first one.
+    // The vault keeps a small share of the last pair's dots, so the character that returns is as dense as the first one.
     sequence: [
       { ...picture, turn: "side" },
       { draw: PICTURES.phone, turn: "side" },
       { draw: PICTURES.browser, turn: "up" },
-      { draw: PICTURES.agent, turn: "side", share: 0.12 },
+      { draw: PICTURES.agent, turn: "side" },
+      { draw: PICTURES.vault, turn: "up", share: 0.12 },
       picture,
     ],
     count: navigator.maxTouchPoints > 0 && screen.width < 700 ? 12000 : 22000,
@@ -319,7 +330,6 @@ export function mountIntro(root: HTMLElement, engine: Engine, { labels }: IntroO
     wheel: false, // the engine's wheel handler would block page scrolling
     keys: false,
     drip: 1,
-    touch: true,
     // One word under each picture, only while it is in focus.
     onAngle(_deg: number, { settled, step }: { settled: boolean; step: number }) {
       const i = Math.round(step);
@@ -333,7 +343,8 @@ export function mountIntro(root: HTMLElement, engine: Engine, { labels }: IntroO
 
   function sync() {
     const y = scrollY;
-    const at = y / h;
+    const held = VAULT * TURN_LEN;
+    const at = y / h - Math.max(0, Math.min(VAULT_HOLD, y / h - held));
     const turn = Math.min(TURNS - 1, Math.floor(at / TURN_LEN));
     // Each turn has a hold at both ends so its picture can be read.
     const step = turn + smooth(clamp((clamp(at / TURN_LEN - turn) - 0.14) / 0.72));
@@ -351,11 +362,11 @@ export function mountIntro(root: HTMLElement, engine: Engine, { labels }: IntroO
       );
     }
     stage.style.backgroundColor = `rgb(255 255 255 / ${1 - smooth(clamp((burst - 0.15) / 0.45))})`; // the page appears around the travelling dots
-    const landed = smooth(clamp((burst - 0.88) / 0.12)); // the real image takes over from the dots
+    landed = smooth(clamp((burst - 0.88) / 0.12));
     heroImg.style.opacity = String(landed);
-    cv.style.opacity = String(1 - landed);
     track.style.pointerEvents = burst > 0.3 ? "none" : "";
     cue.style.opacity = String(1 - clamp(y / (h * 0.08)));
+    vaultGoal = smooth(clamp(1 - Math.abs(step - VAULT) / 0.2));
     syncBubble(y);
     root.dataset.step = step.toFixed(2);
     root.dataset.burst = burst.toFixed(2);
@@ -368,6 +379,7 @@ export function mountIntro(root: HTMLElement, engine: Engine, { labels }: IntroO
     first.style.marginTop = `calc(${-h * DIVE_LEN}px - var(--intro-stage))`;
     first.style.height = `${hello.offsetHeight + h * DIVE_LEN}px`;
     placeBubble();
+    vault.resize();
     sizeDust();
     sync();
   }
