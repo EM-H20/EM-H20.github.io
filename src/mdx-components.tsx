@@ -1,6 +1,7 @@
 import type { MDXComponents } from "mdx/types";
 import Image from "next/image";
 import { Children, isValidElement, type ReactNode } from "react";
+import { UserGrowth } from "@/components/sections/UserGrowth";
 import { WorkNote } from "@/components/ui/WorkNote";
 
 // "- **상황**: text" → the short bold label moves to a quiet left column, so the heading above stays
@@ -44,6 +45,7 @@ const components: MDXComponents = {
   pre: (props) => <pre className="my-6 overflow-x-auto rounded-btn bg-surface p-4 font-mono text-[13px]" {...props} />,
   code: (props) => <code className="font-mono text-[0.9em] text-fg" {...props} />,
   WorkNote,
+  UserGrowth,
   // A photo inside the story (not a screenshot): <Photo src="/images/…" alt="…" width={800} height={1048} caption="…" />
   Photo: ({ caption, alt, ...image }: { src: string; alt: string; width: number; height: number; caption?: string }) => (
     // Portrait photos stay phone-sized; landscape ones take the column.
