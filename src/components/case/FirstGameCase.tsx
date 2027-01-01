@@ -87,26 +87,36 @@ export function FirstGameCase() {
       </Step>
       <Step
         title="결과"
-        text="12월에 사용자 2,000명을 넘었습니다. 아래 막대는 바꾸기 전 30일(10월 6일~11월 4일)과 바꾼 뒤 열흘(11월 6~15일)의 비교입니다."
+        text="앱을 처음 연 사람 중 첫 주에 게임한 사람이 열 명에 넷에서 다섯으로 늘었습니다. 사용자도 12월에 2,000명을 넘었습니다."
       >
-        <div className="[&>figure]:my-0">
+        <Bars
+          rows={[
+            { label: "7일 안에 게임 (10월)", value: "40%", percent: 40 },
+            { label: "7일 안에 게임 (11월 1일~12월 25일)", value: "약 50%", percent: 50, focus: true },
+          ]}
+        />
+        <div className="mt-5 border-t border-hairline pt-5 [&>figure]:my-0">
           <UserGrowth />
         </div>
         <div className="mt-5 border-t border-hairline pt-5">
+          <p className="mb-4 text-pretty">
+            바꾸기 전 30일(10월 6일~11월 4일)과 바꾼 뒤 44일(11월 6일~12월 19일)의 비교입니다. 새 사용자가 몰린 12월 20일부터 31일까지는 하루
+            평균 24판이었습니다.
+          </p>
           <Columns
             charts={[
-              { label: "하루 평균 게임", unit: "판", before: 1.3, after: 3.7 },
-              { label: "하루 평균 참가", unit: "명", before: 7.1, after: 27.1 },
+              { label: "하루 평균 게임", unit: "판", before: 1.3, after: 4.2 },
+              { label: "하루 평균 참가", unit: "명", before: 7.1, after: 23.9 },
             ]}
           />
         </div>
       </Step>
       <Step title="배운 점" text="숫자가 올랐다고 모두 제가 바꾼 덕분이라고 보지는 않습니다.">
         <Lessons
-          fact="하루 평균 게임이 1.3판에서 3.7판으로 늘었고, 사용자는 약 40일 만에 1,000명에서 2,000명이 됐습니다."
+          fact="첫 주에 게임한 비율이 40%에서 약 50%로, 하루 평균 게임이 1.3판에서 4.2판으로 늘었습니다."
           reading="규칙과 방 만들기가 쉬워진 것이 도움이 됐다고 봅니다. 해외에서 술래잡기 앱이 유행해 시장이 커진 영향도 있습니다."
-          unseen="같은 시기에 나간 구역 축소와 새 게임 모드, 11월 10일 QA 모임의 영향은 나눠 보지 못했습니다."
-          next="11월에 처음 설치한 사람의 7일 안 게임 비율을 10월의 40%와 비교합니다."
+          unseen="같은 시기에 나간 구역 축소와 새 게임 모드, 11월 10일 QA 모임의 영향은 나눠 보지 못했습니다. 12월 20일부터 새 사용자가 몰린 까닭도 아직 확인하지 못했습니다."
+          next="절반은 아직 첫 주에 게임하지 않습니다. 로그인 전에 그만두는 사람이 가장 많아, 다음에는 로그인 단계를 살펴봅니다."
         />
       </Step>
     </CaseSteps>
