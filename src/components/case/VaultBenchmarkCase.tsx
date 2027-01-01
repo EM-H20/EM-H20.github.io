@@ -1,4 +1,4 @@
-import { Bars, CaseSteps, Columns, Hypothesis, Lessons, Options, Question, Roles, Step, Versions } from "./parts";
+import { Bars, CaseSteps, Columns, Hypothesis, Lessons, Options, Question, Record, Roles, Step, Versions } from "./parts";
 
 // Second Brain Template: measuring whether the vault makes answers correct. Sources: comments in second-brain-template.mdx.
 export function VaultBenchmarkCase() {
@@ -55,6 +55,12 @@ export function VaultBenchmarkCase() {
             시간 감쇠를 쓰면 점수가 조회할 때마다 바뀌어서 커서 페이징과 맞지 않기 때문입니다. 근거는 <mark className="hl whitespace-nowrap">DEC-0039</mark>입니다.
           </blockquote>
         </figure>
+        <Record name="knowledge/decisions/DEC-0039" caption="답의 근거가 된 결정 기록. 버린 방법과 이유가 남아 있음 (일부 발췌)">
+          <p className="font-semibold text-fg">검토한 대안 (Alternatives)</p>
+          <p className="mt-1">
+            <b className="font-semibold text-fg">해커뉴스형 시간 감쇠 산식</b>(이슈 #167 시작점) — 점수가 시간 함수라 전체 글 재계산이 필요하고 커서 페이징 정렬에서 비효율적이라 폐기
+          </p>
+        </Record>
       </Step>
       <Step n={7} title="이터레이션" text="예상과 다른 결과가 나와서, 그 원인을 한 번 더 쟀습니다.">
         <Versions

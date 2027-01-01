@@ -1,5 +1,11 @@
 import Image from "next/image";
-import { Bars, CaseSteps, Columns, Hypothesis, Lessons, Options, Pair, Question, Roles, Step, Versions } from "./parts";
+import { Bars, CaseSteps, Columns, Hypothesis, Lessons, Options, Pair, Question, Record, Roles, Step, Versions } from "./parts";
+
+const TEST_NAME = "추천 문제가 늦어도 홈은 기다리지 않는다 (#676)";
+const TEST_RUNS = [
+  { when: "수정 전", lines: [`-1: ${TEST_NAME} [E]`, "TimeoutException: Future not completed"], result: "Some tests failed." },
+  { when: "수정 후", lines: [`+0: ${TEST_NAME}`], result: "+1: All tests passed!" },
+];
 
 // Replays the measured wait over a real screenshot: the skeleton covers it for 2476 ms or 191 ms of each 5 s loop.
 function HomeReplay({ side }: { side: "before" | "after" }) {
@@ -72,6 +78,19 @@ export function HomeLoadingCase() {
             { when: "고정", name: "회귀 테스트", note: "추천이 안 끝나도 홈이 뜨는지 확인. 수정 전 코드에서는 실패" },
           ]}
         />
+        <Record name="learning_refresh_test.dart" caption="같은 테스트를 수정 전과 후의 코드에서 돌린 출력 (경로와 시각 줄임)">
+          <div className="space-y-3 font-mono text-[12px] [overflow-wrap:anywhere]">
+            {TEST_RUNS.map(({ when, lines, result }) => (
+              <div key={when}>
+                <p className="text-fg-subtle"># {when}</p>
+                {lines.map((line) => (
+                  <p key={line}>{line}</p>
+                ))}
+                <p className="font-semibold text-fg">{result}</p>
+              </div>
+            ))}
+          </div>
+        </Record>
       </Step>
       <Step n={8} title="지표 결과" text="홈 내용이 뜨기까지 걸린 시간입니다. iPhone 16 Pro 시뮬레이터 디버그 빌드에서 운영 API로 10회씩 쟀습니다.">
         <div className="grid items-center gap-5 sm:grid-cols-[1fr_1.2fr]">

@@ -1,4 +1,4 @@
-import { CaseSteps, Clip, Hypothesis, Lessons, Options, Pair, Question, Roles, Step, Versions } from "./parts";
+import { Capture, CaseSteps, Clip, Hypothesis, Lessons, Options, Pair, Question, Roles, Step, Versions } from "./parts";
 
 const SRC = "/images/projects/big-brother/case";
 const PANEL = { width: 400, height: 410 };
@@ -77,6 +77,13 @@ export function ControlRoomCase() {
             { when: "시안", name: "긴급도에 따라 색", note: "빨강은 강도·납치·흉기(코드 0)에만" },
             { when: "적용", name: "판단 전까지 강조 유지", note: "영상에 가려 1px만 보이던 테두리를 영상 위 4px로" },
           ]}
+        />
+        <Capture
+          src={`${SRC}/draft-v19.jpg`}
+          alt="19판 시안의 상태 띠 다섯 가지: 이상 없음, 감지, 코드 1 확정, 코드 0 확정, 종료"
+          caption="19판 시안의 상태 띠 (예시 데이터). 급해질수록 색이 차고, 끝나도 확인 전에는 테두리가 남음"
+          width={1000}
+          height={360}
         />
       </Step>
       <Step n={8} title="결과" text="영상 위 띠 하나로 네 가지를 읽습니다. 같은 규칙을 관제 화면, 관제원 창, 사건 이력에도 맞췄습니다.">

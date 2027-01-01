@@ -1,3 +1,4 @@
+import Image from "next/image";
 import type { ReactNode } from "react";
 
 // Building blocks of a nine-step case study on a project page (role → problem → hypothesis → diagnosis →
@@ -125,6 +126,31 @@ export function Pair({ before, after, captions }: { before: ReactNode; after: Re
         </figure>
       ))}
     </div>
+  );
+}
+
+/** A capture that backs the step up, small here and full size in a new tab. */
+export function Capture({ src, alt, caption, width, height }: { src: string; alt: string; caption: ReactNode; width: number; height: number }) {
+  return (
+    <figure className="mt-5">
+      <a href={src} target="_blank" rel="noreferrer" className="block overflow-hidden rounded-btn border border-hairline">
+        <Image src={src} alt={`${alt} (새 탭에서 크게 보기)`} width={width} height={height} className="h-auto w-full" />
+      </a>
+      <figcaption className="mt-1 text-meta text-fg-subtle">{caption}</figcaption>
+    </figure>
+  );
+}
+
+/** A passage copied from a real record or a command's output, set as text so it stays readable on a phone. */
+export function Record({ name, caption, children }: { name: string; caption: ReactNode; children: ReactNode }) {
+  return (
+    <figure className="mt-5">
+      <div className="overflow-hidden rounded-btn border border-hairline bg-canvas">
+        <p className="border-b border-hairline px-3 py-2 font-mono text-[12px] break-all text-fg-subtle">{name}</p>
+        <div className="p-3 text-[13px] leading-relaxed">{children}</div>
+      </div>
+      <figcaption className="mt-1 text-meta text-fg-subtle">{caption}</figcaption>
+    </figure>
   );
 }
 

@@ -1,5 +1,5 @@
 import { UserGrowth } from "@/components/sections/UserGrowth";
-import { Bars, CaseSteps, Clip, Columns, Hypothesis, Lessons, Options, Pair, Question, Roles, Step, Versions } from "./parts";
+import { Bars, Capture, CaseSteps, Clip, Columns, Hypothesis, Lessons, Options, Pair, Question, Roles, Step, Versions } from "./parts";
 
 const CLIP = { width: 260, height: 562 };
 
@@ -69,6 +69,20 @@ export function FirstGameCase() {
             { when: "9월", name: "4장 온보딩", note: "강제는 없앴지만 규칙이 안 전해짐" },
             { when: "11월", name: "3D 튜토리얼", note: "방에 들어오면 규칙을 장면으로" },
           ]}
+        />
+        <Capture
+          src="/images/projects/cops-and-robbers/case/draft-first.jpg"
+          alt="3D 튜토리얼 첫 시안의 네 장면: 구역, 추격, 감옥, 탈옥"
+          caption="첫 시안: 추격도 위에서 내려다봄 (지도 © OpenStreetMap contributors)"
+          width={1200}
+          height={600}
+        />
+        <Capture
+          src="/images/projects/cops-and-robbers/case/draft-app.jpg"
+          alt="앱에 들어간 3D 튜토리얼의 같은 네 장면"
+          caption="앱에 넣은 화면: 추격은 경찰의 눈으로, 도둑 차례는 어둡게"
+          width={1200}
+          height={600}
         />
       </Step>
       <Step
