@@ -1,9 +1,14 @@
 import type { MDXComponents } from "mdx/types";
 import Image from "next/image";
 import { Children, isValidElement, type ReactNode } from "react";
+import { AnalysisMethods } from "@/components/case/AnalysisMethods";
+import { AiPipeline } from "@/components/case/AiPipeline";
 import { ControlRoomCase } from "@/components/case/ControlRoomCase";
+import { DesignHistory } from "@/components/case/DesignHistory";
 import { FirstGameCase } from "@/components/case/FirstGameCase";
 import { HomeLoadingCase } from "@/components/case/HomeLoadingCase";
+import { NoticeForecastCase } from "@/components/case/NoticeForecastCase";
+import { SystemArchitecture } from "@/components/case/SystemArchitecture";
 import { VaultBenchmarkCase } from "@/components/case/VaultBenchmarkCase";
 import { WorkNote } from "@/components/ui/WorkNote";
 
@@ -48,9 +53,14 @@ const components: MDXComponents = {
   pre: (props) => <pre className="my-6 overflow-x-auto rounded-btn bg-surface p-4 font-mono text-[13px]" {...props} />,
   code: (props) => <code className="font-mono text-[0.9em] text-fg" {...props} />,
   WorkNote,
+  AiPipeline,
+  AnalysisMethods,
   ControlRoomCase,
+  DesignHistory,
   FirstGameCase,
   HomeLoadingCase,
+  NoticeForecastCase,
+  SystemArchitecture,
   VaultBenchmarkCase,
   // A photo inside the story (not a screenshot): <Photo src="/images/…" alt="…" width={800} height={1048} caption="…" />
   Photo: ({ caption, alt, ...image }: { src: string; alt: string; width: number; height: number; caption?: string }) => (

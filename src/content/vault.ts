@@ -29,6 +29,7 @@ export const FIELDS: Field[] = [
       { slug: "re-seoul", x: 288, y: 300, z: 0.45 },
       { slug: "wanik-sejong", x: 352, y: 344, z: -0.15 },
       { slug: "nyangseng", x: 270, y: 378, z: -0.45 },
+      { slug: "sejong-campus", x: 318, y: 396, z: 0.3 },
     ],
   },
   {

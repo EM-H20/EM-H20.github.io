@@ -1,0 +1,181 @@
+## 배경
+
+장학금, 교환학생, 비교과 프로그램 공지는 본교, 대학원, 학과 게시판에 흩어져 있습니다. 찾아도 내가 지원할 수 있는지는 긴 글을 끝까지 읽어야 압니다.
+
+**세종캠퍼스**는 이 공지를 한곳에 모아, 물으면 출처와 함께 답하고 내 조건으로 지원할 수 있는 공지를 골라 주는 서비스입니다. 2026년 12월 세종대학교 AI·SW 해커톤에 3명이 추석이팀으로 나가 만들었고, 웹과 iPhone 앱으로 공개했습니다.
+
+### 세종대 학생의 비서
+
+**피클, Claude Duet, 인스타그램의 Muse 같은 AI 비서를 세종대 학생에게 맞춰 만들고 싶었습니다.** 기획서에도 학생의 학과, 학년, 관심을 알고 추천하고 대화하는 에이전트를 핵심 개념으로 적었습니다.
+
+- **나를 알고 고릅니다** — 학과, 학년, 평점, 관심 분야에 맞춰 지원할 수 있는 공지를 골라 줍니다.
+- **물으면 찾아 줍니다** — 공지를 찾아 출처와 함께 답합니다.
+- **묻기 전에 알려 줍니다** — 마감을 알리고, 해마다 올라오는 공지는 다음 시기를 예측합니다.
+
+학교에서 하는 일을 모두 맡기려고 범위도 넓게 잡았습니다. 지금은 공지를 넘어 수업, 커뮤니티, 캠퍼스, 대학원까지 전체 메뉴가 37개입니다.
+
+## 대표 사례: 다음 공지가 언제 올라올지 맞히기
+
+<NoticeForecastCase />
+
+[실험 보고서](https://github.com/Twin-Fang/sejong-campus/blob/main/docs/experiments/recurring-notice.md) · [실험 #21](https://github.com/Twin-Fang/sejong-campus/issues/21) · [팀원의 서비스 적용 #302](https://github.com/Twin-Fang/sejong-campus/issues/302) · [팀원의 재측정 #407](https://github.com/Twin-Fang/sejong-campus/issues/407)
+
+## 맡은 역할
+
+- **기획과 설계** — 서비스의 방향과 다룰 범위, 기획서(PRD), 설계 문서 7개, 구현 계획 6개, AI 파이프라인 인계 문서
+- **AI 설계와 실험** — 개인화와 RAG 챗봇의 구조, 시계열·군집분석으로 한 공지 예측 실험, 번역 검수 MCP
+- **디자인 시스템** — 색·글자·간격 값과 공통 부품, 화면 글 규칙, 웹에서 앱으로 옮기기
+- **디자인과 웹 화면** — 홈, 캠퍼스 3D 지도, 질문 답변, 내 브레인, 내 정보
+- **Flutter 앱** — 앱 구조, 로그인부터 내 정보까지 첫 화면 전부
+
+공지 수집, 답변 생성, 서버는 주로 팀원이 구현했습니다. 퀴즈방, 공부 타이머, 동아리처럼 12월 말에 늘어난 기능도 대부분 팀원이 만들었습니다. 제가 맡은 부분의 코드는 AI 에이전트가 썼고, 저는 무엇을 만들지 정하고 결과를 확인했습니다.
+
+## 시연 영상
+
+<figure className="print-block my-6">
+  <video src="/images/projects/sejong-campus/demo/full.mp4" poster="/images/projects/sejong-campus/demo/full.jpg" width="1920" height="1080" controls playsInline preload="none" aria-label="세종캠퍼스 해커톤 시연 영상, 자막 있음, 소리 없음" className="h-auto w-full rounded-xl border border-hairline" />
+  <figcaption className="mt-2 text-meta text-fg-subtle">해커톤에 내려고 만든 영상입니다. 4분 31초이고 소리 없이 자막으로 설명합니다. 2026년 12월 23일 화면과 예시 데이터이며, 지금과 달라진 로그인 장면은 잘라 냈습니다. ([#90](https://github.com/Twin-Fang/sejong-campus/issues/90))</figcaption>
+</figure>
+
+## 시스템 구조
+
+**화면은 서버만 부르고, 데이터베이스는 서버만 읽고 씁니다.** AI 워커는 받은 글만 읽고 결과를 돌려주므로, 회원 정보가 담긴 데이터베이스에는 닿지 않습니다.
+
+<SystemArchitecture />
+
+- **제가 정한 것** — 웹, 서버, AI를 한 저장소에서 세 프로그램으로 나누고 PostgreSQL 하나에 저장하는 틀입니다. 처음 설계에서는 AI가 공지를 데이터베이스에 바로 쓰고, 회원 정보만 읽지 못하게 막았습니다.
+- **팀에서 바꾼 것** — AI는 데이터베이스에 아예 접근하지 않고 서버를 거치게 했습니다.
+- **끊기지 않는 배포** — 새 버전을 옆에 켜고 정상인지 확인한 뒤 바꾸는 블루그린 방식입니다. GitHub Actions가 Docker 이미지를 만들고 Traefik이 요청을 새 버전으로 넘깁니다. 팀원이 만들었습니다. ([#1196](https://github.com/Twin-Fang/sejong-campus/issues/1196))
+
+([기반 설계](https://github.com/Twin-Fang/sejong-campus/blob/main/docs/superpowers/specs/2026-12-23-sejong-campus-foundation-design.md) · [본선 발표 자료](https://twin-fang.github.io/sejong-campus/deck/#18))
+
+## AI 파이프라인
+
+**모델은 읽고 쓰고, 통과시킬지는 코드가 정합니다.** AI 설계 문서 첫머리에 적은 원칙입니다. 모델이 날짜를 지어내면 학생이 마감을 놓칠 수 있어, 모델이 낸 값은 코드가 한 번 더 확인하게 했습니다.
+
+<AiPipeline />
+
+원칙과 기본 흐름은 제가 설계했고, 수집과 답변의 구현은 주로 팀원이 했습니다. 개인정보를 가리는 두 단계는 팀원이 설계하고 만들었습니다. ([#81](https://github.com/Twin-Fang/sejong-campus/issues/81)) 이어받을 때 헷갈리지 않게 설계 문서의 내용마다 **[결정]**, **[제안]**, **[미확인]** 을 붙여, 지켜야 할 것과 바꿔도 되는 것을 나눴습니다. ([AI 설계](https://github.com/Twin-Fang/sejong-campus/blob/main/docs/superpowers/specs/2026-12-23-ai-design.md) · [인계 문서](https://github.com/Twin-Fang/sejong-campus/blob/main/docs/ai-pipeline-handoff.md))
+
+### 개인화: 나에게 맞는 공지 고르기
+
+**교내 공지는 AI가 조건을 읽고, 내 정보와 견주는 일은 코드가 합니다.** 학생 정보를 AI에 주고 골라 달라고 하는 방법도 검토했습니다. 그러면 성적 같은 개인정보가 밖으로 나가고, 잘못 골라도 걸러 낼 수 없어 쓰지 않았습니다.
+
+1. **조건 뽑기** — 공지가 올라오면 AI가 학과, 학년, 평점, 어학 점수 같은 지원 조건을 뽑습니다.
+2. **자격 판정** — 코드가 내 정보와 견줘 "지원할 수 있어요", "확인이 필요해요", "지원 대상이 아니에요"로 나눕니다. 모르는 조건은 지원할 수 있다고 하지 않고 확인이 필요하다고 알립니다.
+3. **순서 정하기** — 지원 대상이 아닌 공지를 빼고, 관심 분야면 5점, 지원할 수 있으면 3점, 7일 안에 마감하면 2점을 더해 높은 순서로 5건을 보여 줍니다.
+4. **이유 보여 주기** — 추천한 공지마다 왜 골랐는지 한 줄로 적습니다.
+
+판정 방식과 점수 기준은 제가 설계했고, 서버는 팀원이 구현했습니다. ([개인화 설계](https://github.com/Twin-Fang/sejong-campus/blob/main/docs/superpowers/specs/2026-12-23-personalization-design.md) · [#7](https://github.com/Twin-Fang/sejong-campus/issues/7))
+
+### 챗봇: RAG로 찾아서 답하기
+
+**AI가 외운 지식이 아니라, 질문마다 찾아온 학교 자료만 보고 답합니다.** 먼저 찾고 그것만으로 답을 쓰는 이 방식을 RAG(검색 증강 생성)라고 합니다.
+
+<figure className="print-block my-6">
+  <img src="/images/projects/sejong-campus/case/answer.jpg" alt="교환학생 정보를 물은 답변 화면. 찾은 자료 18건 가운데 5건으로 답하고, 국문 안내의 마감은 12월 25일, 영문 안내의 마감은 12월 24일로 서로 다르다고 알린다" width="700" height="686" loading="lazy" className="mx-auto h-auto w-full max-w-[560px] rounded-btn border border-hairline" />
+  <figcaption className="mt-2 text-meta text-fg-subtle">2026년 12월 23일 실제 서비스의 답변입니다. 찾은 자료 18건 가운데 5건으로 답했고, 같은 공지의 국문 마감(12월 25일)과 영문 마감(12월 24일)이 다르다는 것도 알렸습니다. ([#89](https://github.com/Twin-Fang/sejong-campus/issues/89))</figcaption>
+</figure>
+
+- **뜻으로 찾기** — 공지를 800자씩 나눠 벡터로 바꾸고 PostgreSQL(pgvector)에 저장합니다. 질문도 벡터로 바꿔 뜻이 가까운 글을 찾습니다.
+- **날짜로도 찾기** — "이번 주에 마감하는 장학금"을 뜻으로만 찾으면 마감일이 맞는 공지가 잘 걸리지 않았습니다. 질문에서 날짜를 먼저 읽어 마감일로도 찾게 바꾸자, 정답 공지 41건 중 찾은 것이 4건에서 35건으로 늘었습니다. ([#133](https://github.com/Twin-Fang/sejong-campus/issues/133))
+- **출처 없는 답은 막기** — 문장마다 출처 번호를 달고, 출처를 하나도 대지 못한 답은 보여 주지 않습니다.
+- **자료 넓히기** — 공지에 학사일정, 학교 안내 페이지, 규정집 등을 더하자, 60문항 중 답을 찾지 못한 것이 20개에서 1개로 줄었습니다. ([#1223](https://github.com/Twin-Fang/sejong-campus/issues/1223))
+- **일마다 모델 나누기** — 모든 단계에 Sonnet을 쓰려던 제 설계와 달리, 공지와 질문을 읽는 일은 팀원이 더 싼 Haiku로 옮겼습니다. 답을 쓰는 일만 Sonnet이 합니다.
+
+찾은 자료로만 답하고 출처를 확인하는 구조는 제가 설계했습니다. 구현과 위의 검색 개선은 팀원이 했습니다. 설계에 있던 지식 그래프는 해커톤 기간에 맞춰 뺐습니다.
+
+### 실험: 지난 공지 5,767건 분석
+
+**장학, 국제교류, 학사 게시판의 공지 제목과 게시일을 2007년 것부터 모아, 다음 공지가 언제 올라올지 맞힐 수 있는지 분석했습니다.** 앞의 대표 사례가 이 실험입니다. 어떤 분석을 쓰고 뺐는지와 그 이유입니다.
+
+<AnalysisMethods />
+
+([실험 보고서](https://github.com/Twin-Fang/sejong-campus/blob/main/docs/experiments/recurring-notice.md) · [관련 연구](https://github.com/Twin-Fang/sejong-campus/blob/main/docs/experiments/related-work.md) · [분석 코드](https://github.com/Twin-Fang/sejong-campus/tree/main/docs/experiments))
+
+### 실험이 들어간 화면: "지난번에는 1월 19일에 올라왔어요"
+
+**실험에서 고른 규칙이 서비스 코드에 그대로 들어갔습니다.** 최근 3번의 게시일이 14일 안에 모인 학사 공지만 골라, 학생에게 미리 알려 줍니다.
+
+- **홈** — 60일 안에 올라올 것 같은 공지를 6건까지 "곧 올라올 공지"에 보여 줍니다. 지난 3년의 게시일과 원문을 함께 보여 줍니다. ([#302](https://github.com/Twin-Fang/sejong-campus/issues/302))
+- **알림** — 지난해 올라온 날짜의 3일 전에 "작년에는 1월 19일에 올라왔어요"라고 알려 줍니다. ([#324](https://github.com/Twin-Fang/sejong-campus/issues/324))
+- **장학 공지 상세** — 장학은 예측 기준을 넘지 못해, 같은 장학금이 지난번에 올라온 날짜와 글만 보여 줍니다. ([#377](https://github.com/Twin-Fang/sejong-campus/issues/377))
+
+올해 날짜를 단정하지 않고 지난 날짜를 근거로 보여 주는 것은 기획서에 정해 둔 원칙입니다. 실험과 원칙은 제가, 서비스 구현은 팀원이 맡았습니다. 같은 공지를 묶는 일은 군집분석 대신 제목 규칙으로 해서, AI를 부르지 않습니다.
+
+## 디자인
+
+### 화면보다 먼저 정한 규칙
+
+첫날 밤 시안을 몇 장 그려 본 뒤, 화면을 다시 그리기 전에 **보는 사람의 눈이 어디부터 가야 하는지**를 한 장에 적었습니다. 그중 지금 화면까지 이어진 것입니다.
+
+- **색은 아껴 쓰기** — 바탕은 흰색과 회색으로 두고, 세종대의 크림슨은 내가 고른 것, 지원할 수 있는 것, 마감처럼 먼저 봐야 할 곳에 씁니다. 지도를 2D와 3D로 바꾸는 스위치는 보는 방법만 바꾸므로 검정입니다.
+- **고를 것은 적게** — 선택지가 많을수록 결정이 느려집니다(힉의 법칙). 처음 설정은 한 화면에 하나만 묻고, 관심 분야도 여섯 개만 먼저 보여 줍니다.
+- **글자보다 그림 먼저** — 그림은 글보다 빨리 알아봅니다(그림 우월성 효과). 분류마다 아이콘을 하나씩 정하고, 외우지 않아도 되게 이름을 늘 함께 적습니다.
+- **상자 대신 여백과 선** — 뜻 없는 배지와 상자를 뺐습니다. 굵은 선은 덩어리를, 얇은 선은 줄을 나눕니다.
+- **놓치는 것은 구체적으로** — "D-0" 대신 "오늘 18시까지"처럼 씁니다. 실제 마감 시각이 있을 때만 적어, 없는 긴박감을 만들지 않습니다.
+
+### 웹과 앱이 함께 쓰는 디자인 시스템
+
+**되풀이되는 색과 글자 크기는 한곳에서 바꾸면 쓰는 화면이 모두 바뀝니다.** 첫날 밤 값과 부품을 한 장에 모아 웹에서 만들고, 같은 기준을 앱에도 옮겼습니다.
+
+<figure className="print-block my-6">
+  <div className="grid gap-3 sm:grid-cols-[105fr_99fr]">
+    <img src="/images/projects/sejong-campus/design/tokens.jpg" alt="첫날 밤 정한 색 8개와 글자 크기 7단계" width="1216" height="1156" loading="lazy" className="h-auto w-full rounded-btn border border-hairline" />
+    <img src="/images/projects/sejong-campus/design/app-theme.jpg" alt="같은 색을 옮긴 앱의 공지 목록, 밝은 화면과 어두운 화면" width="1200" height="1210" loading="lazy" className="h-auto w-full rounded-btn border border-hairline" />
+  </div>
+  <figcaption className="mt-2 text-meta text-fg-subtle">12월 18일 밤에 정한 색과 글자 크기, 12월 23일 그 색을 옮긴 앱의 밝은 화면과 어두운 화면</figcaption>
+</figure>
+
+- **뼈대는 SEED, 색은 크림슨** — 글자 크기, 간격, 모서리는 당근의 디자인 시스템 SEED에서 가져왔습니다. 그대로 쓰면 당근처럼 보여서 대표색을 세종대의 크림슨으로 바꿨습니다.
+- **흩어진 값을 한곳으로** — 웹 화면마다 숫자로 적혀 있던 글자 크기 212곳과 모서리 65곳을 공통 값으로 바꾸고, 제각각이던 선택 버튼(칩)은 부품 하나로 합쳤습니다. 칩을 뺀 화면의 모양은 전과 같은지 견줘 확인했습니다. ([#88](https://github.com/Twin-Fang/sejong-campus/issues/88))
+- **앱으로 옮기기** — 같은 색과 모서리를 Flutter 테마로 옮기고 버튼, 칩, 하단 탭을 만들었습니다. 이어서 글자 크기, 간격, 움직이는 시간도 이름 붙은 값으로 정리했습니다. ([#300](https://github.com/Twin-Fang/sejong-campus/issues/300) · [#416](https://github.com/Twin-Fang/sejong-campus/issues/416))
+- **진동은 쓰임으로 고르기** — 화면마다 세기를 정하지 않고 고를 때, 보낼 때, 마쳤을 때, 실패했을 때 네 가지만 씁니다.
+
+틀은 제가 만들었고, 이후 부품은 팀원과 함께 늘렸습니다.
+
+### 첫 시안부터 지금까지
+
+홈 화면은 이틀 동안 28판을 그렸습니다. 시안은 AI 에이전트가 그렸고, 저는 고르고 버리면서 이유를 남겼습니다.
+
+<DesignHistory />
+
+- **그래프 대신 지도를 고른 것** — 지식 그래프와 캠퍼스 지도를 나란히 놓고 지도를 골랐습니다. 들어오자마자 지금 어느 건물에서 무슨 일이 있는지 보입니다. 그래프는 없애지 않고, 저장한 공지를 이어 보여 주는 내 브레인이 됐습니다.
+- **건물 모양은 지어내지 않기** — 첫 지도 시안의 건물은 임의로 그린 모양이었습니다. 실제 학교와 달라서 버리고, 공개 지도(OpenStreetMap)의 좌표로 다시 그렸습니다.
+- **가만히 있을 때는 그리지 않기** — 3D 지도가 멈춰 있어도 화면을 계속 다시 그리고 있었습니다. 움직일 때만 그리게 바꿔, 가만히 둔 3초 동안의 그리기가 16,290회에서 0회가 됐습니다.
+
+## 화면에서 푼 문제
+
+- **지도를 가리던 번호** — 관심 지도에 건물 번호 28개가 늘 떠 있어 행사 이름을 가렸습니다. 행사가 있는 건물만 번호를 남기고 나머지는 점으로 바꿔, 휴대폰 3D 첫 화면에서 겹치는 표시가 12쌍에서 0쌍이 됐습니다. ([#154](https://github.com/Twin-Fang/sejong-campus/issues/154))
+- **겹치지 않는 그래프** — 내 브레인은 저장한 공지를 관심·지원 자격·낼 서류·마감으로 다시 묶어 보여 줍니다. 점과 이름의 실제 크기를 재서 자리를 잡았고, 화면 크기와 상태를 바꾼 160가지에서 겹침이 없었습니다. ([#231](https://github.com/Twin-Fang/sejong-campus/issues/231))
+- **한눈에 읽히는 내 정보** — 성적·시간표·활동을 모두 펼치던 화면을 "지금 어디에 지원할 수 있나"에 답하게 바꿨습니다. 휴대폰 화면 길이가 5,056px에서 1,339px로 줄었습니다. ([#268](https://github.com/Twin-Fang/sejong-campus/issues/268))
+- **눌리지 않는 질문 버튼** — 답변의 출처로 홈에 가면 질문 버튼이 멈췄습니다. 화면이 닫히기를 기다리는 잠금이 풀리지 않은 것이 원인이라, 잠금을 없애고 지금 맨 위 화면인지로 판단하게 했습니다. ([#1181](https://github.com/Twin-Fang/sejong-campus/issues/1181))
+
+<BeforeAfter title="내 브레인: 홈의 작은 구역에서 별도 화면으로 (예시 데이터)" src="/images/projects/sejong-campus/report/brain" width={720} height={470} video />
+
+<BeforeAfter title="내 정보: 평점을 고치면 지원할 수 있는 공지 수가 바로 바뀜 (예시 데이터)" src="/images/projects/sejong-campus/report/me" width={390} height={844} video />
+
+수치는 예시 데이터로 띄운 화면에서 잰 값입니다.
+
+## 모르는 언어의 번역을 검수하는 MCP
+
+- **상황**: 영어·일본어·중국어를 넣으려 해도, 그 언어를 모르면 번역이 맞는지 알 수 없었습니다.
+- **한 일**: 번역문만 본 AI가 한국어로 되돌리고, 원문과 견줘 판정과 이유를 한국어로 보여 주는 MCP 도구를 만들었습니다. 되돌리는 AI에게는 원문을 주지 않습니다. 원문을 보면 틀린 번역도 맞게 읽어 주기 때문입니다. 날짜·금액·링크는 AI 없이 코드로 견줍니다.
+- **결과**: 틀린 번역 20개와 맞는 번역 20개를 섞은 시험에서 틀린 20개를 모두 잡았고, 잘못된 경고는 없었습니다.
+
+시험 문제는 직접 만든 것이라 틀린 곳이 뚜렷합니다. 실제 공지 20건에서는 번역의 약 32%에 지적이 나와, 아직 수집 과정에는 붙이지 않았습니다. [이슈와 리포트 #1082](https://github.com/Twin-Fang/sejong-campus/issues/1082)
+
+## AI 에이전트와 일한 방식
+
+- **이슈에서 시작해 리포트로 끝냅니다** — 이슈에 완료 조건을 적고, 끝나면 조건마다 증거와 확인하지 못한 것을 남깁니다. 2026년 12월까지 이슈 113개를 맡았고 PR 138개가 병합됐습니다.
+- **되풀이되는 판단은 스킬로 만들었습니다** — 화면 글 규칙(`ux-writing`)과, 거리뷰를 보고 3D 건물을 고치는 절차(`campus-scan`)를 저장소에 두어 에이전트가 작업 전에 읽게 했습니다.
+- **나눠 맡길 때는 약속부터 정합니다** — 서버·웹·앱에 걸친 일은 주고받을 값과 API 모양을 먼저 고정하고 이슈를 나눴습니다. ([#508](https://github.com/Twin-Fang/sejong-campus/issues/508))
+
+[기획서(PRD)](https://github.com/Twin-Fang/sejong-campus/blob/main/docs/PRD.md) · [설계 문서 7개](https://github.com/Twin-Fang/sejong-campus/tree/main/docs/superpowers/specs)
+
+## 배운 점
+
+- **정확도는 무엇을 세느냐에 따라 달라집니다.** 빠진 것을 세지 않으면 숫자는 쉽게 좋아집니다.
+- **설계 문서에는 모르는 것도 적어야 합니다.** 그래야 이어받은 사람이 어디를 바꿔도 되는지 압니다.
+
+{/* 출처: Twin-Fang/sejong-campus (2026-12-29 확인). 문서 작성자: git log --follow 첫 커밋 — docs/PRD.md, ai-pipeline-handoff.md, superpowers/specs 7개, plans 6개, reference는 EM-H20 5e7d9908(#18, PR #19), experiments는 727e254b(#21, PR #22). [결정]/[제안]/[미확인] 표기는 각 문서 머리말. 역할 구분: develop의 병합 커밋을 뺀 수 — worker EM-H20 5·Chuseok22 49, server 16·249, web 79·320, app 90·273. 맡은 웹 화면 #17·#23·#25·#27·#32·#231·#268, 앱 #297·#300·#303~#308. 워커·서버 버그 #226·#228·#230·#244·#256. 근거 대조: worker/app/analyzer.py verify(). 지식 그래프 제외: .claude/rules/00-project-overview.md. 모델: analyzer.py DEFAULT_MODEL claude-haiku-5-5, ai.py 답변 claude-sonnet-5-6. 예측 실험: docs/experiments/recurring-notice.md 10~15절(학사 t=0.90 193건 93%·62개, 규칙 작년 날짜 89%·66개, 국제교류 78%·14개). 실제로 올라온 공지만 셈: recommend_filter.py(year in v). 기준 80%·20개: 80%는 첫 장학 실험 뒤, 국제교류·학사 확인 전에 정함(4절·10절·14절). 팀원 적용 #302(Chuseok22), 재측정 #407 — 학사 2023~2026 69/84 82.1% → 79/92 85.9%, 95% 구간은 겹침. 전체 게시판은 #532 434/639 67.9%. 번역 MCP: #1082 리포트, PR #1083. 화면 수치: #154(3D 12→0, 2D 5→0), #231(160개 상태), #268, #1181 리포트. 담당 이슈 113·병합 PR 138: gh 집계(2026-12-29). 화면 자료: 소개 사이트(gh-pages) assets/site와 docs/presentation/assets, 예시 데이터. App Store 0.70.0 공개 확인(iTunes lookup), 시연 영상: docs/presentation/세종캠퍼스_시연영상.mp4(#90, PR #257)를 crf 24로 다시 압축. 전후 영상: #231·#268 리포트의 GIF. Android는 출시 준비 중이라 shipped를 켜지 않음. 해커톤 결과는 저장소에 기록이 없어 쓰지 않음 — 개발자 확인 필요. (2027-01-01 추가) 대표 사례: recurring-notice.md 5절(15개, 67/67/87/67%), 8절(14가지), 10·11절 사전 등록, 12절 국제교류 87%·11개 불합격, 14.1절 t=0.90(국제교류 78%·14개는 이미 본 뒤의 참고값), 15절 학사 93%·62개. 지표: #407 리포트 표 — 그냥 작년 날짜 112/153 73.2%, 바꾼 규칙 79/92 85.9%(95% 구간 77~92%), 2016~2026년 77.8%, 장학 67.5%. 앞날 예측 8건은 #314. 파이프라인: worker/app/indexer.py(800자·100자 겹침), analyzer.py(Haiku 5.5, verify()), dlp.py(규칙+qwen3.5:9b), ai.py(CONDITION_MODEL Haiku 5.5, 답변 Sonnet 5.6), server SearchService.java(findNearest+findByDeadline, 출처 없는 답은 notFound), 4→35/41은 #133(Chuseok22). 디자인 규칙: projectops ui-design 세션 '첫 화면 시안' components.html(2026-12-18 21:29)의 12개 중 일부, 지금 상태는 설계 2의 13·15절과 계정 화면 설계 2절. design/1~7은 같은 세션의 원본 시안 direction-v2·direction-d·main-screen-v3·home-v6·home-v7·home-v19·home-v28을 2027-01-01에 다시 띄워 캡처(행사·공지는 예시), 8과 case/soon.jpg는 같은 날 배포된 홈. 28판 = main-screen v1~v5 + home v6~v28. 그리기 횟수는 홈 화면 설계 문서. 기획 의도(피클·Claude Duet·Muse 같은 세종대 비서, 세종대의 모든 일)는 개발자 설명(2027-01-01)이고 문서에는 비서라는 말이 없음. PRD 3절 Personalized AI Agent, 4.3절 판정·추천. 마감 알림은 #324(Chuseok22). 전체 메뉴 37개: v0.92.1 web/components/features.ts(수업 11·커뮤니티 12·캠퍼스 6·대학원 3·마이 5). 디자인 시스템: 웹 첫 커밋 c1a098b5(#17), #88 리포트(병합 뒤 글자 212·모서리 50+15, 화면 상태 40개 요소 11,483개 중 11,460개 같고 나머지 23개는 움직이는 그래프), 앱 5ae14a96(#300)·d02f830f(#416) 모두 EM-H20, 이후 core/widgets는 Chuseok22와 함께. design/tokens.jpg는 components-v3.html(2026-12-18 21:59)을 다시 띄워 캡처, app-theme.jpg는 #300 리포트의 iOS 화면을 자름. 개인화: 설계 2 4~6절(EM-H20), 구현 #7(Chuseok22), 점수는 RecommendService.java(5·3·2, 7일, 5건). 학교 밖 공모전 추천은 학과와 하고 싶은 일을 AI로 보내므로 "교내 공지는"이라고 씀. RAG: #6·#12·#133·#1223 모두 Chuseok22, 60문항은 #1223 리포트(20→1). 실험: recurring-notice.md 4·5·8·9·10·14·15절, 자료 809+2,165+2,793=5,767건(장학은 2011년부터), 고르기 표 fit-results.csv, 군집 t=0.90 평균 연결 cluster_sweep.py. 인과추론·ARIMA·분산분석을 뺀 이유는 4절과 2026-12-22 대화. 실험이 들어간 화면: UpcomingNoticeService.java(EVIDENCE_YEARS 3, MAX_SPREAD_DAYS 14, WITHIN_DAYS 60, LIMIT 6, 학사공지), UpcomingNoticeNotifier.java(DAYS_BEFORE 3), 공지 상세 pastPosts #377, 모두 Chuseok22. 근거 표시는 PRD 4.9 [결정]. 시스템 구조: 예선 발표 자료 13·14쪽(d98fcfdc EM-H20, #89)과 본선 덱 18·23·26장(#505, Chuseok22)을 지금 코드에 맞춰 다시 그림. Nginx는 #1196에서 Traefik으로 바뀜. Redis는 EntryGate.java, RabbitMQ는 ChatWebSocketConfig.java. 틀은 기반 설계 3절 [결정]과 5.1·5.2절(campus는 ai가 씀, personal은 server만), DB는 Spring만 접근하는 규칙은 589ae43b(Chuseok22). 게시판 74곳은 #505 댓글(75곳에서 링커리어를 뺌). 답의 개인정보 확인은 worker/app/dlp.py mask_answer()(규칙만, 부서 이메일과 납부 계좌는 남김). case/architecture.png는 본선 덱 18장에서 Nginx를 Traefik으로 바꾸고 Redis·RabbitMQ를 더해 캡처(로고는 simple-icons). case/answer.jpg는 docs/presentation/assets의 운영 화면을 자름. 말로 한 발표 대본은 저장소와 이슈에 없음. 시연 영상은 원본에서 55.2~62.3초(비밀번호를 저장하지 않는다는 예전 안내)를 잘라 crf 24로 압축 */}

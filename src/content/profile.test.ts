@@ -94,6 +94,7 @@ test("app icons point at the committed png files", () => {
     "/images/projects/nyangseng/icon.png",
     "/images/projects/passql/icon.png",
     "/images/projects/rulebook/icon.png",
+    "/images/projects/sejong-campus/icon.png",
     "/images/projects/space-study-ship/icon.png",
     "/images/projects/tripgether/icon.png",
   ]);
