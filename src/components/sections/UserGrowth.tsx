@@ -4,7 +4,7 @@ const RECORDS: [date: string, users: number][] = [
   ["2026-08-04", 287], ["2026-08-13", 300], ["2026-09-27", 502], ["2026-10-12", 620], ["2026-10-19", 666], ["2026-10-21", 670],
   ["2026-10-28", 768], ["2026-10-31", 788], ["2026-11-03", 810], ["2026-11-05", 826], ["2026-11-08", 861], ["2026-11-10", 877],
   ["2026-11-12", 890], ["2026-11-14", 915], ["2026-11-19", 982], ["2026-11-24", 1030], ["2026-11-30", 1127], ["2026-12-29", 1987],
-  ["2026-12-30", 2048],
+  ["2026-12-30", 2048], ["2027-01-01", 2297],
 ];
 const MARKS = [
   { date: "2026-09-27", label: "500명", when: "9월" },
@@ -14,9 +14,10 @@ const MARKS = [
 
 const day = (date: string) => Date.parse(date) / 86_400_000;
 const START = day(RECORDS[0][0]);
-const SPAN = day(RECORDS[RECORDS.length - 1][0]) - START;
+const [LAST_DATE, LAST_USERS] = RECORDS[RECORDS.length - 1];
+const SPAN = day(LAST_DATE) - START;
 const x = (date: string) => ((day(date) - START) / SPAN) * 100;
-const y = (users: number) => 100 - (users / 2048) * 100;
+const y = (users: number) => 100 - (users / LAST_USERS) * 100;
 const LINE = RECORDS.map(([date, users]) => `${x(date).toFixed(2)},${y(users).toFixed(2)}`).join(" ");
 
 export function UserGrowth() {
@@ -46,7 +47,7 @@ export function UserGrowth() {
       </div>
       <figcaption className="mt-2 flex justify-between text-meta text-fg-subtle">
         <span>2026.04 출시</span>
-        <span>2026.12</span>
+        <span>2027.01</span>
       </figcaption>
     </figure>
   );
