@@ -4,7 +4,7 @@ import { Section } from "@/components/ui/Container";
 import { Highlight } from "@/components/ui/Highlight";
 import { IconCircle } from "@/components/ui/IconCircle";
 import { ImageSlot, visibleImages } from "@/components/ui/ImageSlot";
-import { featured, type LinkSpec, type Project, projects } from "@/content/profile";
+import { featured, type ImageSpec, type LinkSpec, type Project, projects } from "@/content/profile";
 
 const EXTERNAL = { target: "_blank", rel: "noreferrer" } as const;
 const UNDERLINE = "text-fg underline underline-offset-[3px]";
@@ -47,33 +47,36 @@ function TextLinks({ links }: { links: readonly LinkSpec[] }) {
   );
 }
 
-function FeaturedProject() {
-  const screens = visibleImages(featured.screens);
-  const [event] = visibleImages([featured.event]);
-  const [firstAward, ...otherAwards] = featured.badges;
+type MainProjectProps = {
+  project: Pick<Project, "slug" | "name" | "symbol" | "icon" | "period" | "summary" | "links">;
+  platform: string;
+  screens: ImageSpec[];
+  photo?: ImageSpec;
+  /** The <Detail> rows. */
+  children: ReactNode;
+};
+
+function MainProject({ project, platform, screens: allScreens, photo, children }: MainProjectProps) {
+  const screens = visibleImages(allScreens);
+  const [event] = visibleImages(photo ? [photo] : []);
   return (
-    <article className="pb-6">
+    <article className="pb-8">
       <div className="flex items-center gap-4">
-        <IconCircle icon={featured.icon} symbol={featured.symbol} />
+        <IconCircle icon={project.icon} symbol={project.symbol} />
         <div>
           <h4 className="font-display text-title-lg font-bold text-fg">
-            <Link href={`/projects/${featured.slug}`} className={DETAIL_LINK}>
-              {featured.name}
+            <Link href={`/projects/${project.slug}`} className={DETAIL_LINK}>
+              {project.name}
             </Link>
           </h4>
           <p className="text-meta text-fg-subtle">
-            {featured.period} · {featured.platform}
+            {project.period} · {platform}
           </p>
         </div>
       </div>
-      <p className="mt-4 text-[17px] text-fg">{featured.summary}</p>
+      <p className="mt-4 text-[17px] text-fg">{project.summary}</p>
       <dl className="mt-3 space-y-1 text-meta text-fg-muted">
-        <Detail label="역할">{featured.role}</Detail>
-        <Detail label="수상">
-          <Highlight>{firstAward}</Highlight> 외 {otherAwards.length}건
-        </Detail>
-        <Detail label="모드">{featured.modes.join(" · ")}</Detail>
-        <Detail label="기능">{featured.features.join(" · ")}</Detail>
+        {children}
       </dl>
       {screens.length > 0 && (
         <ul className="mt-5 flex gap-2.5">
@@ -86,8 +89,8 @@ function FeaturedProject() {
         </ul>
       )}
       {event && <ImageSlot image={event} className="mt-3 max-w-md" />}
-      <TextLinks links={featured.links} />
-      <Link href={`/projects/${featured.slug}`} className={`inline-flex min-h-10 items-center text-meta font-semibold ${UNDERLINE}`}>
+      <TextLinks links={project.links} />
+      <Link href={`/projects/${project.slug}`} className={`inline-flex min-h-10 items-center text-meta font-semibold ${UNDERLINE}`}>
         자세히 보기 →
       </Link>
     </article>
@@ -138,10 +141,28 @@ function MinorRow({ project }: { project: Project }) {
 }
 
 export function Projects() {
+  const [firstAward, ...otherAwards] = featured.badges;
   return (
     <Section id="projects" chip="PROJECTS" pictures={["phone", "browser"]}>
       <h3 className={GROUP_HEADING}>메인 프로젝트</h3>
-      <FeaturedProject />
+      <MainProject project={featured} platform={featured.platform} screens={featured.screens} photo={featured.event}>
+        <Detail label="역할">{featured.role}</Detail>
+        <Detail label="수상">
+          <Highlight>{firstAward}</Highlight> 외 {otherAwards.length}건
+        </Detail>
+        <Detail label="모드">{featured.modes.join(" · ")}</Detail>
+        <Detail label="기능">{featured.features.join(" · ")}</Detail>
+      </MainProject>
+      {projects.map(
+        (project) =>
+          project.main && (
+            <MainProject key={project.slug} project={project} platform={project.main.platform} screens={project.images}>
+              <Detail label="역할">{project.main.role}</Detail>
+              <Detail label="출시">{project.badges.join(" · ").replace(" 출시", "")}</Detail>
+              <Detail label="기능">{project.main.features.join(" · ")}</Detail>
+            </MainProject>
+          ),
+      )}
       <div className="border-t border-hairline pt-4">
         <h3 className={GROUP_HEADING}>그 외의 프로젝트</h3>
         <ul>

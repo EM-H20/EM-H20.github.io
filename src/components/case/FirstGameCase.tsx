@@ -7,7 +7,7 @@ const CLIP = { width: 260, height: 562 };
 export function FirstGameCase() {
   return (
     <CaseSteps>
-      <Step n={1} title="맡은 역할" text="앱의 설계와 결정, 검증을 맡았습니다.">
+      <Step title="맡은 역할" text="앱의 설계와 결정, 검증을 맡았습니다.">
         <Roles
           rows={[
             { part: "Flutter 앱", work: "설계 · 결정 · 검증", who: "본인", mine: true },
@@ -16,16 +16,16 @@ export function FirstGameCase() {
           ]}
         />
       </Step>
-      <Step n={2} title="문제" text="10월에 앱을 처음 연 사람 열 명 중 여섯은 첫 주에 게임을 하지 않았습니다.">
+      <Step title="문제" text="10월에 앱을 처음 연 사람 열 명 중 여섯은 첫 주에 게임을 하지 않았습니다.">
         <Question>
           설치까지 해 놓고,
           <br />왜 첫 게임은 안 할까?
         </Question>
       </Step>
-      <Step n={3} title="가설" text="게임 규칙을 모르고, 방 만들기가 번거로워서라고 봤습니다.">
+      <Step title="가설" text="게임 규칙을 모르고, 방 만들기가 번거로워서라고 봤습니다.">
         <Hypothesis given="규칙을 쉽게 알려 주고 방 만들기를 줄이면" then="첫 주에 게임하는 사람이 늘어날 것이다" />
       </Step>
-      <Step n={4} title="퍼널 진단" text="GA4로 첫 실행, 로그인, 방 입장, 게임 순서를 봤습니다. 7월보다는 나아졌지만 아직 절반이 안 됐습니다.">
+      <Step title="퍼널 진단" text="GA4로 첫 실행, 로그인, 방 입장, 게임 순서를 봤습니다. 7월보다는 나아졌지만 아직 절반이 안 됐습니다.">
         <Bars
           rows={[
             { label: "첫 실행", value: "100%", percent: 100 },
@@ -34,7 +34,7 @@ export function FirstGameCase() {
           ]}
         />
       </Step>
-      <Step n={5} title="비채택안" text="튜토리얼 시안 세 가지를 비교했습니다. 글보다 그림이 오래 기억된다는 그림 우월성 효과를 근거로 골랐습니다.">
+      <Step title="검토한 방법" text="튜토리얼 시안 세 가지를 비교했습니다. 글보다 그림이 오래 기억된다는 그림 우월성 효과를 근거로 골랐습니다.">
         <Options
           rows={[
             { name: "온보딩 문구 고치기", why: "읽고 넘기는 구조가 그대로" },
@@ -43,7 +43,7 @@ export function FirstGameCase() {
           ]}
         />
       </Step>
-      <Step n={6} title="비포 애프터" text="글로 읽던 규칙을 지도 위 장면으로 바꾸고, 방 만들기 단계를 줄였습니다.">
+      <Step title="바꾸기 전과 후" text="글로 읽던 규칙을 지도 위 장면으로 바꾸고, 방 만들기 단계를 줄였습니다.">
         <div className="max-w-80">
           <Pair
             captions={["전: 4장 온보딩", "후: 3D 튜토리얼"]}
@@ -62,7 +62,7 @@ export function FirstGameCase() {
           </div>
         </dl>
       </Step>
-      <Step n={7} title="이터레이션" text="횟수를 바꿔도 불만이 이어져, 알려 주는 방식 자체를 바꿨습니다.">
+      <Step title="고쳐 온 과정" text="횟수를 바꿔도 불만이 이어져, 알려 주는 방식 자체를 바꿨습니다.">
         <Versions
           rows={[
             { when: "4월", name: "강제 튜토리얼", note: "띄우는 방식을 세 번 바꿔도 “답답하다”" },
@@ -86,8 +86,7 @@ export function FirstGameCase() {
         />
       </Step>
       <Step
-        n={8}
-        title="지표 결과"
+        title="결과"
         text="12월에 사용자 2,000명을 넘었습니다. 아래 막대는 바꾸기 전 30일(10월 6일~11월 4일)과 바꾼 뒤 열흘(11월 6~15일)의 비교입니다."
       >
         <div className="[&>figure]:my-0">
@@ -102,7 +101,7 @@ export function FirstGameCase() {
           />
         </div>
       </Step>
-      <Step n={9} title="레슨런" text="숫자가 올랐다고 모두 제가 바꾼 덕분이라고 보지는 않습니다.">
+      <Step title="배운 점" text="숫자가 올랐다고 모두 제가 바꾼 덕분이라고 보지는 않습니다.">
         <Lessons
           fact="하루 평균 게임이 1.3판에서 3.7판으로 늘었고, 사용자는 약 40일 만에 1,000명에서 2,000명이 됐습니다."
           reading="규칙과 방 만들기가 쉬워진 것이 도움이 됐다고 봅니다. 해외에서 술래잡기 앱이 유행해 시장이 커진 영향도 있습니다."

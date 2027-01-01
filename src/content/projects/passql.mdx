@@ -22,6 +22,16 @@ Twin-Fang 팀 2명이 2026년 4월부터 만들고 있습니다. 서버와 AI는
 
 <HomeLoadingCase />
 
+## 시스템 구조
+
+**AI가 만든 문제도 서버가 샌드박스 DB에서 실행해 본 뒤에만 저장합니다.** AI 서버는 따로 두고 서버가 부릅니다.
+
+<Architecture of="passql" />
+
+앱과 웹 화면은 제가 맡았고, 서버와 AI는 팀원이 만들었습니다.
+
+{/* 출처(시스템 구조, 2027-01-01 확인): passQL 저장소의 server build.gradle·SandboxPool(CREATE DATABASE), ai/src/clients(llm_client 대체 호출, ollama_client 임베딩, Qdrant), client package.json, .github/workflows의 Spring·Python 배포(Docker Hub, Traefik, Synology) */}
+
 ## 읽히지 않던 화면을 다시 짰습니다
 
 앱에 Apple(iOS HIG)풍 디자인 시스템이 들어온 뒤에도 화면은 한눈에 읽기 어려웠습니다. 프로필 탭은 카드 10장이었고, 홈에 있는 합격 준비도와 학습 히트맵이 또 나왔습니다. 문제 탭에는 카드와 구간이 섞여 있었습니다. 저는 탭 화면을 하나씩 맡아 읽히는 쪽으로 다시 짰고, 그때 세운 기준은 이렇습니다.

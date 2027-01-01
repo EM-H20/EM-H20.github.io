@@ -21,10 +21,10 @@
 
 <ControlRoomCase />
 
-## 어떻게 동작하나
+## 시스템 구조
 
 <a href="/images/projects/big-brother/architecture.jpg" target="_blank" rel="noreferrer" className="my-6 block overflow-x-auto rounded-btn border border-hairline">
-  <img src="/images/projects/big-brother/architecture.jpg" alt="카메라 영상이 AI 파이프라인(객체 탐지, ID 추적, 행동 판별, 사건 판정, 다중 시점 융합, VLM 설명)을 거쳐 서버에 저장되고 관제 화면에 경보·사건 설명·실시간 자막·보고서로 뜨는 구조" width="2000" height="600" className="h-auto w-full min-w-[720px]" />
+  <img src="/images/projects/big-brother/architecture.jpg" alt="카메라 영상이 AI 파이프라인(객체 탐지, ID 추적, 행동 판별, 사건 판정, 다중 시점 융합, VLM 설명)을 거쳐 서버에 저장되고 관제 화면에 경보·사건 설명·실시간 자막·보고서로 뜨는 구조" width="2000" height="600" className="h-auto w-full min-w-[720px] print:min-w-0" />
 </a>
 
 - **경보가 먼저, 설명은 나중** — 행동 판별 모델이 위험을 확정하면 바로 경보를 냅니다. VLM은 확정된 사건만 설명합니다.

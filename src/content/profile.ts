@@ -9,7 +9,8 @@ export type LinkSpec = { label: string; href: string };
 
 export type Project = {
   slug: string;
-  tier: 2 | 3;
+  /** 1 = main project next to `featured`, 2 = row with details, 3 = one-line row. */
+  tier: 1 | 2 | 3;
   name: string;
   /** Phosphor icon shown in the round icon when no app icon file exists. */
   symbol: PhosphorName;
@@ -21,6 +22,8 @@ export type Project = {
   shipped?: boolean;
   links: LinkSpec[];
   images: ImageSpec[];
+  /** Tier 1 only: what the home page says under 메인 프로젝트. Its `images` are the screens there. */
+  main?: { platform: string; role: string; features: string[] };
   icon?: ImageSpec;
   /** Extra screenshots shown only on the detail page. */
   gallery?: ImageSpec[];
@@ -149,7 +152,44 @@ export const featured = {
   gallery: [...clips("cops-and-robbers", "경찰과도둑", 3), ...gallery("cops-and-robbers", "경찰과도둑", 13)],
 };
 
+const campusScreen = (n: number, alt: string): ImageSpec => ({ src: `/images/projects/sejong-campus/gallery/${n}.jpg`, alt, aspect: "phone", brief: alt });
+
 export const projects: Project[] = [
+  {
+    slug: "sejong-campus",
+    tier: 1,
+    name: "세종캠퍼스",
+    symbol: "graduation-cap",
+    summary: "세종대 학생의 AI 비서. 공지를 찾아 출처와 함께 답하고, 지원할 수 있는 것을 골라 줌 · 추석이팀",
+    stack: ["Flutter", "Riverpod", "Next.js", "Three.js", "Claude API", "MCP"],
+    period: "2026.12",
+    badges: ["App Store 출시 · 웹 서비스"],
+    links: [
+      { label: "소개 페이지", href: "https://twin-fang.github.io/sejong-campus/" },
+      { label: "App Store", href: "https://apps.apple.com/kr/app/id6851184927" },
+      { label: "Website", href: "https://www.sejong-campus.chuseok22.com/" },
+      { label: "GitHub", href: "https://github.com/Twin-Fang/sejong-campus" },
+    ],
+    main: {
+      platform: "Flutter · Next.js · iOS & 웹",
+      role: "기획 · AI 설계와 예측 실험 · 디자인 시스템 · Flutter 앱과 웹 화면",
+      features: ["출처와 함께 답하기", "지원할 수 있는 공지 추천", "마감 알림", "다음 공지 예측", "내 브레인", "캠퍼스 3D 지도"],
+    },
+    images: [
+      { ...campusScreen(1, "교환학생 신청 마감을 묻자 공지를 찾아 출처와 함께 답한 화면"), caption: "출처 있는 답변" },
+      { ...campusScreen(3, "장학금 공지에서 내가 지원할 수 있는지와 지원 조건을 보여 주는 화면"), caption: "지원 가능 여부" },
+      { ...campusScreen(2, "저장하고 열어 본 공지가 관심 분야별로 이어진 내 브레인 화면"), caption: "내 브레인" },
+    ],
+    icon: appIcon("sejong-campus", "세종캠퍼스"),
+    // From the product's own intro site and hackathon deck; every name and record shown is sample data.
+    gallery: [
+      ...clips("sejong-campus", "세종캠퍼스", 2),
+      ...gallery("sejong-campus", "세종캠퍼스", 3),
+      { src: "/images/projects/sejong-campus/clips/3.mp4", alt: "세종캠퍼스 웹 캠퍼스 지도 영상", aspect: "wide", brief: "웹 캠퍼스 지도 녹화" },
+      { src: "/images/projects/sejong-campus/gallery/4.jpg", alt: "세종캠퍼스 웹 3D 지도에서 광개토관까지 가는 길", aspect: "wide", brief: "웹 3D 지도 스크린샷" },
+      { src: "/images/projects/sejong-campus/gallery/5.jpg", alt: "세종캠퍼스 웹 내 브레인(당시 이름 내 지식) 화면", aspect: "wide", brief: "웹 내 브레인 스크린샷" },
+    ],
+  },
   {
     slug: "party-passport",
     tier: 2,
@@ -222,32 +262,6 @@ export const projects: Project[] = [
         aspect: "wide",
         brief: `Big-Brother ${scene} 녹화`,
       })),
-    ],
-  },
-  {
-    slug: "sejong-campus",
-    tier: 2,
-    name: "세종캠퍼스",
-    symbol: "graduation-cap",
-    summary: "세종대 학생의 AI 비서. 공지를 찾아 출처와 함께 답하고, 지원할 수 있는 것을 골라 줌 · 추석이팀",
-    stack: ["Flutter", "Riverpod", "Next.js", "Three.js", "Claude API", "MCP"],
-    period: "2026.12",
-    badges: ["App Store 출시 · 웹 서비스"],
-    links: [
-      { label: "소개 페이지", href: "https://twin-fang.github.io/sejong-campus/" },
-      { label: "App Store", href: "https://apps.apple.com/kr/app/id6851184927" },
-      { label: "Website", href: "https://www.sejong-campus.chuseok22.com/" },
-      { label: "GitHub", href: "https://github.com/Twin-Fang/sejong-campus" },
-    ],
-    images: [],
-    icon: appIcon("sejong-campus", "세종캠퍼스"),
-    // From the product's own intro site and hackathon deck; every name and record shown is sample data.
-    gallery: [
-      ...clips("sejong-campus", "세종캠퍼스", 2),
-      ...gallery("sejong-campus", "세종캠퍼스", 3),
-      { src: "/images/projects/sejong-campus/clips/3.mp4", alt: "세종캠퍼스 웹 캠퍼스 지도 영상", aspect: "wide", brief: "웹 캠퍼스 지도 녹화" },
-      { src: "/images/projects/sejong-campus/gallery/4.jpg", alt: "세종캠퍼스 웹 3D 지도에서 광개토관까지 가는 길", aspect: "wide", brief: "웹 3D 지도 스크린샷" },
-      { src: "/images/projects/sejong-campus/gallery/5.jpg", alt: "세종캠퍼스 웹 내 브레인(당시 이름 내 지식) 화면", aspect: "wide", brief: "웹 내 브레인 스크린샷" },
     ],
   },
   {
