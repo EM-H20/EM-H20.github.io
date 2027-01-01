@@ -138,6 +138,15 @@
     animation: skeleton-shimmer 1.5s linear infinite;
   }
 
+  /* passQL case: skeleton over the home screenshot for the measured wait (2476 ms vs 191 ms) of a 5 s loop.
+     Standing still (reduced motion, paper), the pair shows the moment 0.2 s in. */
+  .home-wait {
+    animation: home-wait-before 5s step-end infinite;
+  }
+  .home-wait-after {
+    animation-name: home-wait-after;
+  }
+
   .print-break {
     break-before: page;
   }
@@ -351,6 +360,22 @@
     animation: lb-launch 1100ms ease-in forwards;
   }
 }
+@keyframes home-wait-before {
+  49.52% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes home-wait-after {
+  3.82% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
 @keyframes lb-launch {
   0% {
     opacity: 1;
@@ -376,6 +401,12 @@
 }
 
 @media (prefers-reduced-motion: reduce), print {
+  .home-wait {
+    animation: none;
+  }
+  .home-wait-after {
+    display: none;
+  }
   .env * {
     transition: none !important;
   }
