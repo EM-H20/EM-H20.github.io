@@ -4,7 +4,7 @@ import { Bars, Capture, CaseSteps, Columns, Hypothesis, Lessons, Options, Questi
 export function NoticeForecastCase() {
   return (
     <CaseSteps>
-      <Step n={1} title="맡은 역할" text="실험을 설계하고, 확인할 게시판의 결과를 보기 전에 합격 기준을 정했습니다.">
+      <Step title="맡은 역할" text="실험을 설계하고, 확인할 게시판의 결과를 보기 전에 합격 기준을 정했습니다.">
         <Roles
           rows={[
             { part: "예측 실험", work: "질문 · 기준 · 결론", who: "본인", mine: true },
@@ -13,17 +13,17 @@ export function NoticeForecastCase() {
           ]}
         />
       </Step>
-      <Step n={2} title="문제" text="해마다 올라오는 공지도, 학생은 올라온 뒤에야 알 수 있어 준비할 시간이 짧았습니다.">
+      <Step title="문제" text="해마다 올라오는 공지도, 학생은 올라온 뒤에야 알 수 있어 준비할 시간이 짧았습니다.">
         <Question>
           작년에도 올라온 공지인데,
           <br />
           올해는 언제 올라올지 미리 알려 줄 수 없을까?
         </Question>
       </Step>
-      <Step n={3} title="가설" text="오래된 기록은 지금과 다를 테니, 최근 기록만 쓰는 편이 낫다고 봤습니다.">
+      <Step title="가설" text="오래된 기록은 지금과 다를 테니, 최근 기록만 쓰는 편이 낫다고 봤습니다.">
         <Hypothesis given="최근 3년 기록만 쓰면" then="전체 기록을 쓸 때보다 날짜를 덜 틀릴 것이다" />
       </Step>
-      <Step n={4} title="계산법별 진단" text="장학 공지 15개의 2026년 날짜를 맞혀 봤습니다. 14일 안에 맞힌 비율입니다.">
+      <Step title="계산법별 진단" text="장학 공지 15개의 2026년 날짜를 맞혀 봤습니다. 14일 안에 맞힌 비율입니다.">
         <Bars
           rows={[
             { label: "작년 날짜 그대로", value: "67%", percent: 67 },
@@ -36,7 +36,7 @@ export function NoticeForecastCase() {
           가설은 틀렸습니다. 최근 5년이 높아 보이지만 <b className="font-semibold text-fg">15개 중 3개 차이</b>라, 더 낫다고 결론 내리지 않았습니다.
         </p>
       </Step>
-      <Step n={5} title="비채택안" text="날짜를 더 잘 계산하는 대신, 날짜가 일정한 공지만 고르기로 했습니다.">
+      <Step title="검토한 방법" text="날짜를 더 잘 계산하는 대신, 날짜가 일정한 공지만 고르기로 했습니다.">
         <Options
           rows={[
             { name: "최근 해에 가중치 주기", why: "14가지를 시험했지만 작년 날짜 그대로보다 나은 것이 없었음" },
@@ -45,7 +45,7 @@ export function NoticeForecastCase() {
           ]}
         />
       </Step>
-      <Step n={6} title="비포 애프터" text="전에는 공지가 올라온 뒤에만 보였습니다. 지금은 홈에서 “지난번에는 1월 19일에 올라왔어요”처럼 미리 알려 줍니다.">
+      <Step title="바꾸기 전과 후" text="전에는 공지가 올라온 뒤에만 보였습니다. 지금은 홈에서 “지난번에는 1월 19일에 올라왔어요”처럼 미리 알려 줍니다.">
         <Capture
           src="/images/projects/sejong-campus/case/soon.jpg"
           alt="홈의 곧 올라올 공지: 지난 게시일과 그 전 두 해의 날짜를 함께 보여 줌"
@@ -54,7 +54,7 @@ export function NoticeForecastCase() {
           height={750}
         />
       </Step>
-      <Step n={7} title="이터레이션" text="합격 기준은 14일 안에 80% 이상, 알려 줄 공지 20개 이상입니다. 게시판을 바꿔 가며 확인했습니다.">
+      <Step title="고쳐 온 과정" text="합격 기준은 14일 안에 80% 이상, 알려 줄 공지 20개 이상입니다. 게시판을 바꿔 가며 확인했습니다.">
         <Versions
           rows={[
             { when: "장학", name: "방법을 고르는 데만 사용", note: "여기서 정한 값은 다음 게시판에서 바꾸지 않음" },
@@ -68,8 +68,8 @@ export function NoticeForecastCase() {
           <p className="mt-1">합격으로 보지 않는다. 아직 안 본 다른 게시판 하나로 같은 값을 다시 확인하고 그렇게 적는다.</p>
         </Record>
       </Step>
-      <Step n={8} title="지표 결과" text="작년 날짜를 모두 쓸 때(전)와 골라서 알려 줄 때(후)입니다. 학사 공지 최근 4년으로 팀원이 다시 쟀고, 예측했는데 올라오지 않은 공지도 틀린 것으로 셌습니다.">
-        <div className="grid items-center gap-5 sm:grid-cols-[1fr_1.2fr]">
+      <Step title="결과" text="작년 날짜를 모두 쓸 때(전)와 골라서 알려 줄 때(후)입니다. 학사 공지 최근 4년으로 팀원이 다시 쟀고, 예측했는데 올라오지 않은 공지도 틀린 것으로 셌습니다.">
+        <div className="grid items-center gap-x-12 gap-y-5 sm:grid-cols-[auto_minmax(0,18rem)] sm:justify-start">
           <p className="font-display text-[34px] leading-tight font-bold text-fg">
             <mark className="hl">85.9%</mark>
             <span className="mt-1 block font-sans text-meta font-normal text-fg-subtle">예측 92건 중 79건이 14일 안</span>
@@ -79,7 +79,7 @@ export function NoticeForecastCase() {
           </div>
         </div>
       </Step>
-      <Step n={9} title="레슨런" text="정확도는 무엇을 세느냐에 따라 달라집니다.">
+      <Step title="배운 점" text="정확도는 무엇을 세느냐에 따라 달라집니다.">
         <Lessons
           fact="제 실험의 93%는 실제로 올라온 공지만 센 값입니다. 올라오지 않은 예측까지 세면 85.9%입니다."
           reading="학생은 예고만 보고 기다릴 수도 있으니, 팀원이 잰 값이 학생이 겪을 정확도에 더 가깝습니다."

@@ -16,8 +16,18 @@
 - **백엔드 설계·구현** — Spring Boot 4·Java 21·PostgreSQL·Redis, JWT 인증과 RBAC
 - **프론트엔드 구현** — Next.js 16 App Router·TypeScript, 공개·회원·관리자 화면
 - **디자인 시스템** — 디자인 토큰과 공통 컴포넌트, 고령 교인을 위한 큰 글자·UI
-- **배포·운영** — 백엔드 OCI VM, 프론트엔드 Vercel, GitHub Actions CI/CD
+- **배포·운영** — 백엔드 OCI VM, 프론트엔드 Cloudflare Workers, GitHub Actions CI/CD
 - **문서화** — 설계 명세, 새 교회 등록 가이드, 운영 전환 절차서, AI 에이전트용 `AGENTS.md`
+
+## 시스템 구조
+
+**서버는 하나이고, 교회마다 화면만 따로 둡니다.** 새 교회가 와도 서버를 더 띄우지 않고 등록만 합니다.
+
+<Architecture of="church" />
+
+화면부터 데이터베이스, 배포까지 혼자 만들고 운영합니다.
+
+{/* 출처(시스템 구조, 2027-01-01 확인): church-backend build.gradle·docker compose·Caddyfile·deploy.yml(GHCR → OCI), eunsaem-frontend cloudflare-deploy.yaml·saenuri-church CLIENT-DEPLOY.yaml, 두 사이트 응답 헤더(cloudflare)·API 응답 헤더(Caddy) */}
 
 ## 과정
 

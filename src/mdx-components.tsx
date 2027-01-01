@@ -2,6 +2,7 @@ import type { MDXComponents } from "mdx/types";
 import Image from "next/image";
 import { Children, isValidElement, type ReactNode } from "react";
 import { AnalysisMethods } from "@/components/case/AnalysisMethods";
+import { Architecture } from "@/components/case/Architecture";
 import { AiPipeline } from "@/components/case/AiPipeline";
 import { ControlRoomCase } from "@/components/case/ControlRoomCase";
 import { DesignHistory } from "@/components/case/DesignHistory";
@@ -55,6 +56,7 @@ const components: MDXComponents = {
   WorkNote,
   AiPipeline,
   AnalysisMethods,
+  Architecture,
   ControlRoomCase,
   DesignHistory,
   FirstGameCase,

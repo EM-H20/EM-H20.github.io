@@ -13,6 +13,16 @@
 - **푸시 알림과 다국어** — FCM 연동, 한국어·영어 지원
 - **디자인 시스템** — 디자인 값을 테마로 통일, `textTheme` 사용처 76곳 이전
 
+## 시스템 구조
+
+**공유한 링크는 서버를 거쳐 AI 서버로 가고, 분석이 끝나면 결과가 서버로 돌아옵니다.**
+
+<Architecture of="tripgether" />
+
+앱과 공유 확장은 제가 맡았습니다. 서버와 AI 서버, 배포 자동화는 팀원이 만들었습니다.
+
+{/* 출처(시스템 구조, 2027-01-01 확인): Tripgether-BE build.gradle·AI 콜백 API·PROJECT-SPRING-CICD.yaml(Docker Hub → 자체 서버), tripgether-FE pubspec.yaml·iOS TestFlight/Android APK 워크플로 */}
+
 ## 과정
 
 **처음 시도한 기술 ①은 네이티브 공유 수신이었습니다.** 공유 수신 패키지는 iOS 빌드 문제로 빼고, Swift와 Kotlin 네이티브 코드로 구현했습니다. 이틀 동안 "체크포인트1~6" 커밋으로 되돌아갈 지점을 남기며 iOS부터 완성하고 Android까지 붙였습니다.

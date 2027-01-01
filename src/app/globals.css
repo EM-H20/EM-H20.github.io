@@ -452,6 +452,10 @@
   li {
     break-inside: avoid;
   }
+  /* The line that introduces a figure moves to the next page with it */
+  p:has(+ figure.print-block) {
+    break-after: avoid;
+  }
 }
 
 @keyframes caret-blink {

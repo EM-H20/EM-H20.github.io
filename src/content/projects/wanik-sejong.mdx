@@ -12,6 +12,16 @@
 - **AI 챗봇 '세박사'** — 과목·교수 검색, Gemini 실패 시 로컬 검색으로 전환
 - **백엔드 연동** — 데이터 구조 불일치 분석 문서, 응답 변환 어댑터
 
+## 시스템 구조
+
+**성적표는 Next.js가 읽고, 로드맵은 Spring Boot 서버가 만듭니다.** 서버가 준비되기 전에는 Next.js가 Gemini를 바로 불러 로드맵까지 만들었습니다.
+
+<Architecture of="wanik-sejong" />
+
+챗봇은 지금도 Next.js에서 Gemini를 바로 부릅니다. Next.js 쪽은 제가, Spring Boot 서버는 팀원이 만들었습니다.
+
+{/* 출처(시스템 구조, 2027-01-01 확인): Wanik-Sejong-FE package.json·src/app/api·docs/VERCEL_DEPLOYMENT.md, Wanik-Sejong-BE build.gradle·GeminiService.java·ci-cd.yml(SSH로 JAR 전달, systemd) */}
+
 ## 과정
 
 **오후에 시작해 저녁 전에 첫 로드맵을 띄웠습니다.** 업로드부터 로드맵 생성까지 이어지는 첫 흐름을 2시간이 채 안 돼 완성했습니다.

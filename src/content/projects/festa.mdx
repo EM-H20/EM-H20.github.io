@@ -7,6 +7,16 @@
 - **프론트엔드** — Next.js 화면 구현, 동료 PR 리뷰
 - **지식 볼트 도입** — 회의·결정·이슈를 [Second Brain Template](/projects/second-brain-template)으로 쌓아, 팀원과 AI 에이전트가 같은 기록을 보고 일하게 함
 
+## 시스템 구조
+
+**축제 정보는 크롤러가 초안을 만들고, 사람이 확인한 것만 서버에 올립니다.**
+
+<Architecture of="festa" />
+
+저는 웹 화면을 팀원과 함께 만들고 있고, 서버는 백엔드 팀원이 맡았습니다.
+
+{/* 출처(시스템 구조, 2027-01-01 확인): festa/frontend wrangler.jsonc·cloudflare-deploy.yaml, festa/backend build.gradle·PROJECT-SPRING-CD.yaml, festa/crawler README.md(claude CLI 추출, CSV 검수, 번들 업로드 API), 응답 헤더(cloudflare, Caddy) */}
+
 ## 일한 방식
 
 <WorkNote id="work-delete">

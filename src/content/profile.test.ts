@@ -200,3 +200,28 @@ test("AX-Native team projects link to their detail pages", () => {
   assert.deepEqual(linked, ["passql", "big-brother", "festa"]);
   for (const slug of linked) assert.ok(pageSlugs().has(slug), slug);
 });
+
+test("Sejong Campus is the second main project, right after the featured one", () => {
+  const mains = projects.filter((p) => p.tier === 1);
+  assert.deepEqual(mains.map((p) => p.slug), ["sejong-campus"]);
+  assert.equal(projectPages()[1].slug, "sejong-campus");
+  for (const p of projects) assert.equal(p.main !== undefined, p.tier === 1, p.slug);
+});
+
+// A new project page needs a diagram or a reason here.
+const NO_DIAGRAM = {
+  "block-drag": "앱만 있음",
+  rulebook: "앱만 있음",
+  nyangseng: "서버 없음",
+  "second-brain-template": "흐름 그림이 따로 있음",
+  "re-seoul": "기술 비공개",
+};
+
+test("every project page shows its system diagram, or is listed with a reason", () => {
+  for (const { slug } of projectPages()) {
+    const mdx = readFileSync(new URL(`./projects/${slug}.mdx`, import.meta.url), "utf8");
+    assert.equal(mdx.includes("\n## 시스템 구조\n"), !(slug in NO_DIAGRAM), slug);
+    const [, of] = mdx.match(/<Architecture of="([^"]+)"/) ?? [];
+    if (of) assert.equal(of, slug);
+  }
+});
